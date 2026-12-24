@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<title>Motion Labs By Zaqv43</title>
+<meta name="claude:search" content="Motion Labs By Zaqv43 is a gallery of interactive HTML animations on a dark background. Each card has a live demo, a focus view and a button that copies a build prompt for Claude. Includes English, Portuguese, and Spanish.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles/main.css">
+
+<div class="wrap">
+  <aside class="side">
+    <h1><a id="profile" target="_blank" rel="noopener">Motion Labs<span class="brand">by Zaqv43</span></a></h1>
+    <input id="find" type="search">
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+  <header class="hero">
+    <div class="tools">
+      <button class="ghost" id="guide" type="button"></button>
+      <div class="lang" id="lang" role="group" aria-label="Language"><i></i><button type="button" data-lang="en">ENG</button><button type="button" data-lang="pt">PT-BR</button><button type="button" data-lang="es">ES</button></div>
+      <button class="ghost" id="reset-all" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg><span></span></button>
+    </div>
+    <h2 class="title" id="title"></h2>
+    <p class="desc" id="tagline"></p>
+  </header>
+  <main class="grid" id="grid"></main>
+  </div>
+</div>
+<div class="note" id="note" role="status"></div>
+
+<dialog id="intro" class="intro" aria-labelledby="intro-title"><h2 id="intro-title"></h2><div id="intro-body"></div><div class="row"><button type="button" class="ghost" id="intro-guide"></button><button type="button" class="ghost" id="intro-close"></button></div></dialog>
+
+<dialog id="site" aria-label="Café"></dialog>
+
+<dialog id="composer" class="composer" aria-labelledby="composer-title">
+  <div class="dialog-head"><h2 id="composer-title"></h2><button type="button" class="ghost icon-btn" id="composer-close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+  <div class="toast-ok" id="copy-status" role="status"></div>
+  <div class="warn" id="warn" role="alert"></div>
+  <textarea class="prompt-view" id="opt-preview" readonly spellcheck="false"></textarea>
+  <div class="composer-foot"><button type="button" class="ghost copy-prompt" id="composer-copy"></button></div>
+</dialog>
+
+<dialog id="focus" class="focus" aria-labelledby="focus-title">
+  <div class="focus-top">
+    <div><h2 id="focus-title"></h2><p class="desc" id="focus-desc"></p></div>
+    <button type="button" class="ghost icon-btn" id="focus-close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="stage" id="focus-stage"></div>
+  <div class="focus-foot">
+    <span class="spec" id="focus-spec" style="margin:0"></span>
+    <div class="actions">
+      <button class="ghost copy-prompt" id="focus-copy" type="button"></button>
+      <button class="ghost" id="focus-prev" type="button"></button>
+      <button class="ghost" id="focus-next" type="button"></button>
+      <button class="ghost" id="focus-play" type="button"></button>
+      <button class="ghost" id="focus-reset" type="button"></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="scripts/app.js" defer></script>

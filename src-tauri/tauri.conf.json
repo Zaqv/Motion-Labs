@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Motion Labs",
+  "version": "1.0.1",
+  "identifier": "com.zaqv43.motionlabs",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Motion Labs",
+        "visible": false,
+        "width": 1180,
+        "height": 820,
+        "minWidth": 740,
+        "minHeight": 560,
+        "center": true,
+        "resizable": true
+      },
+      {
+        "label": "splash",
+        "title": "Motion Labs",
+        "url": "splash.html",
+        "width": 520,
+        "height": 300,
+        "center": true,
+        "resizable": false,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "createUpdaterArtifacts": true,
+    "shortDescription": "An interactive motion design playground",
+    "longDescription": "Explore and test interactive interface motion effects.",
+    "category": "DeveloperTool",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDYyN0ZCNDYzNUVCNTRCOUMKUldTY1M3VmVZN1IvWXZJcUprOUJXMHhCK3FHaGU0OERmVjZzakJ6Tk5BSHZNOUxzZHhUUmZ6VU8K",
+      "endpoints": [
+        "https://github.com/Zaqv/Motion-Labs/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
