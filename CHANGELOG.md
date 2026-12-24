@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- O brilho do Grid hover glow agora é branco.
+
 ## 1.0.4
 
 - Corrigido o aviso de novas versões quando a release não tem manifesto do atualizador.
