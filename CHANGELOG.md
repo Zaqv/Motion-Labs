@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.5
 
 - O brilho do Grid hover glow agora é branco.
 
