@@ -803,7 +803,7 @@
   }
 
   function filling(s) {
-    const q = make(s, '<div class="fx" style="overflow:auto;touch-action:pan-y" tabindex="0"><div style="height:800px"></div></div><div style="position:absolute;left:100px;top:30px;width:120px;height:200px;border:3px solid var(--line-strong);border-radius:0 0 30px 30px;overflow:hidden;pointer-events:none"><i class="water" style="position:absolute;inset:0;background:var(--accent);transform-origin:bottom"></i><b style="position:absolute;inset:0;display:grid;place-items:center">0%</b></div>', t("Scroll here", "Role aqui"));
+    const q = make(s, '<div class="fx" style="overflow:auto;touch-action:pan-y;scrollbar-width:none" tabindex="0"><div style="height:800px"></div></div><div style="position:absolute;left:100px;top:30px;width:120px;height:200px;border:3px solid var(--line-strong);border-radius:0 0 30px 30px;overflow:hidden;pointer-events:none"><i class="water" style="position:absolute;inset:0;background:var(--accent);transform-origin:bottom"></i><b style="position:absolute;inset:0;display:grid;place-items:center">0%</b></div>', t("Scroll here", "Role aqui"));
     const box = q(".fx");
     const update = () => {
       const k = box.scrollTop / (box.scrollHeight - box.clientHeight || 1);
@@ -877,7 +877,7 @@
     const canvas = q("canvas");
     const ctx = canvas.getContext("2d");
     const width = 320, height = 278, size = 34, fade = 0.93;
-    const cellColor = [22, 32, 28], glow = [255, 255, 255];
+    const glow = [255, 255, 255];
     const cols = Math.ceil(width / size), rows = Math.ceil(height / size);
     const cells = new Float32Array(cols * rows);
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -889,8 +889,6 @@
       ctx.clearRect(0, 0, width, height);
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const v = cells[r * cols + c], x = c * size + 1, y = r * size + 1, w = size - 2;
-        ctx.fillStyle = `rgba(${cellColor},0.55)`;
-        ctx.fillRect(x, y, w, w);
         if (v > 0.01) {
           ctx.fillStyle = `rgba(${glow},${v * 0.85})`;
           ctx.fillRect(x, y, w, w);
@@ -960,12 +958,12 @@
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
     extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
-      "A canvas pixel grid lights up under the pointer and fades gradually. Put a canvas after the body opens, fixed to the viewport behind content with position relative and z-index 1. In JavaScript use 34 px cells, a base color close to the background and a glow in the accent color. Light the hovered cell at 1 and its four neighbors at 0.35. Interpolate pointer movement every 17 px. Draw with requestAnimationFrame and fade by 0.93 per 60 Hz frame, normalized by elapsed time. Use devicePixelRatio up to 2, resize the canvas with the viewport, support pointer events and reduced motion.",
-      "Uma grade de pixels no canvas acende sob o ponteiro e desaparece aos poucos. Coloque um canvas após abrir o body, fixo na tela atrás do conteúdo, que usa position relative e z-index 1. No JavaScript use células de 34 px, cor base próxima do fundo e brilho na cor de destaque. Acenda a célula em 1 e as quatro vizinhas em 0,35. Interpole o movimento a cada 17 px. Desenhe com requestAnimationFrame e aplique fade 0,93 por quadro a 60 Hz, ajustado pelo tempo. Use devicePixelRatio até 2, redimensione com a tela e suporte ponteiro e movimento reduzido.")
+      "A canvas pixel grid lights up under the pointer and fades gradually. Put a canvas after the body opens, fixed to the viewport behind content with position relative and z-index 1. In JavaScript use 34 px cells, no visible base grid, only a glowing trail in the accent color. Light the hovered cell at 1 and its four neighbors at 0.35. Interpolate pointer movement every 17 px. Draw with requestAnimationFrame and fade by 0.93 per 60 Hz frame, normalized by elapsed time. Use devicePixelRatio up to 2, resize the canvas with the viewport, support pointer events and reduced motion.",
+      "Uma grade de pixels no canvas acende sob o ponteiro e desaparece aos poucos. Coloque um canvas após abrir o body, fixo na tela atrás do conteúdo, que usa position relative e z-index 1. No JavaScript use células de 34 px, sem grade de fundo visível, apenas o rastro na cor de destaque. Acenda a célula em 1 e as quatro vizinhas em 0,35. Interpole o movimento a cada 17 px. Desenhe com requestAnimationFrame e aplique fade 0,93 por quadro a 60 Hz, ajustado pelo tempo. Use devicePixelRatio até 2, redimensione com a tela e suporte ponteiro e movimento reduzido.")
   );
 
   const gridGlowEntry = animations.find(item => item.factory === gridHoverGlow);
-  gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, un color base cercano al fondo y brillo en el color de acento. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
+  gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, sin cuadrícula de fondo visible, solo el rastro en el color de acento. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
 
   const promptFor = item => (lang === "pt" ? [
     "Adicione o efeito abaixo ao MEU projeto. Não recrie o exemplo nem faça uma página de demonstração.",

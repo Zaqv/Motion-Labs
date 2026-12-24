@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.11
+
+- Guia local de releases ignorado pelo Git.
+
+## 1.0.10
+
+- Barra de rolagem oculta no teste Scroll que enche.
+- Brilho de grade mostra apenas o rastro.
+
 ## 1.0.9
 
 - VersÃ£o apenas para testes. NÃ£o muda nada no app.
