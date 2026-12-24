@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Atualizada a explicação do aviso do Windows na FAQ da wiki.
 - Corrigida a resposta em inglês sobre novos efeitos na wiki.
 
 ## 1.0.2

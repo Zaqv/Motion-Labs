@@ -8,3 +8,4 @@
 .top{background:#0c0d0e}
 #faq article+article{margin-top:12px}
 .faq-image{display:block;max-width:min(100%,420px);height:auto;margin:14px 0;border-radius:8px}
+.official-link{color:#82aaff;text-decoration:underline}
