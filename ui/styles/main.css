@@ -312,6 +312,7 @@ body,.wrap,.side,.stage{background:#000}
 .find-text{position:absolute;inset:1px 15px;overflow:hidden;pointer-events:none;line-height:40px;white-space:pre;color:var(--text)}
 .find-text>span{display:inline-block}
 .find-text>span>span{display:inline-block;white-space:pre}
+.grid-glow{display:block;width:100%;height:100%;touch-action:none}
 .settings{width:min(440px,calc(100vw - 32px))}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #303030;font-size:14px}
 .setting-row input{width:18px;height:18px;accent-color:#fff}

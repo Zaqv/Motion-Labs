@@ -652,7 +652,8 @@
     "Particle portrait": ["Retrato de partículas", "Miles de partículas forman un retrato y se dispersan con el cursor."],
     "Scroll fill": ["Relleno al desplazar", "La forma se llena como un líquido al desplazarte."],
     "Smooth typing": ["Escritura suave", "El texto aparece con suavidad mientras escribes."],
-    "3D parallax": ["Paralaje 3D", "Las capas se mueven a distintas velocidades para crear profundidad."]
+    "3D parallax": ["Paralaje 3D", "Las capas se mueven a distintas velocidades para crear profundidad."],
+    "Grid hover glow": ["Brillo de cuadrícula", "Los bloques se iluminan al pasar el cursor y se apagan poco a poco."]
   };
   const animation = (factory, en, pt) => {
     const [title, desc] = spanishEntries[en.title] || [en.title, en.desc];
@@ -871,6 +872,84 @@
     return { play: () => sweep(s, 2.5, k => move({ x: 160 + Math.sin(k * 6.28) * 140, y: 139 + Math.sin(k * 12.56) * 80 })) };
   }
 
+  function gridHoverGlow(s) {
+    const q = make(s, '<canvas class="grid-glow" aria-label="Grid hover glow"></canvas>', t("Move across the grid", "Mova sobre a grade", "Muévete sobre la cuadrícula"));
+    const canvas = q("canvas");
+    const ctx = canvas.getContext("2d");
+    const width = 320, height = 278, size = 34, fade = 0.93;
+    const cellColor = [22, 32, 28], mint = [181, 255, 217];
+    const cols = Math.ceil(width / size), rows = Math.ceil(height / size);
+    const cells = new Float32Array(cols * rows);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.ceil(width * dpr);
+    canvas.height = Math.ceil(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let last = null, running = false;
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const v = cells[r * cols + c], x = c * size + 1, y = r * size + 1, w = size - 2;
+        ctx.fillStyle = `rgba(${cellColor},0.55)`;
+        ctx.fillRect(x, y, w, w);
+        if (v > 0.01) {
+          ctx.fillStyle = `rgba(${mint},${v * 0.85})`;
+          ctx.fillRect(x, y, w, w);
+          ctx.strokeStyle = `rgba(${mint},${Math.min(1, v)})`;
+          ctx.strokeRect(x + 0.5, y + 0.5, w - 1, w - 1);
+        }
+      }
+    };
+    const animate = dt => {
+      const factor = Math.pow(fade, dt * 60);
+      let active = false;
+      for (let i = 0; i < cells.length; i++) {
+        cells[i] *= factor;
+        if (cells[i] > 0.01) active = true;
+        else cells[i] = 0;
+      }
+      draw();
+      if (!active) running = false;
+      return active;
+    };
+    const light = (x, y) => {
+      const c = Math.floor(x / size), r = Math.floor(y / size);
+      if (c < 0 || r < 0 || c >= cols || r >= rows) return;
+      cells[r * cols + c] = 1;
+      for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const cc = c + dc, rr = r + dr;
+        if (cc >= 0 && rr >= 0 && cc < cols && rr < rows) {
+          const k = rr * cols + cc;
+          cells[k] = Math.max(cells[k], 0.35);
+        }
+      }
+    };
+    const move = p => {
+      if (last) {
+        const dx = p.x - last.x, dy = p.y - last.y;
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (size / 2)));
+        for (let i = 1; i <= steps; i++) light(last.x + dx * i / steps, last.y + dy * i / steps);
+      } else light(p.x, p.y);
+      last = p;
+      if (reduced.matches) { draw(); return; }
+      if (!running) { running = true; s.run(animate); }
+    };
+    const leave = () => {
+      last = null;
+      if (reduced.matches) { cells.fill(0); draw(); }
+    };
+    ["pointermove", "pointerdown"].forEach(type => s.on(canvas, type, e => move(s.point(canvas, e)), { passive: true }));
+    ["pointerleave", "pointercancel"].forEach(type => s.on(canvas, type, leave));
+    draw();
+    return { play() {
+      last = null;
+      if (reduced.matches) { move({ x: width / 2, y: height / 2 }); return; }
+      sweep(s, 2, k => {
+        move({ x: width / 2 + Math.sin(k * Math.PI * 4) * 140, y: 22 + k * (height - 44) });
+        if (k === 1) last = null;
+      });
+    } };
+  }
+
   const extra = (factory, enTitle, ptTitle, spec, enBrief, ptBrief) => animation(factory, entry(enTitle, enBrief.split(". ")[0] + ".", spec, enBrief), entry(ptTitle, ptBrief.split(". ")[0] + ".", spec, ptBrief));
   animations.push(
     extra(toggle, "Elastic toggle", "Interruptor elástico", "dual spring", "An on/off switch whose knob stretches toward the other side. The leading edge uses a stiff spring and the trailing edge a soft one. The track changes color when on.", "Interruptor cuja bolinha estica ao mudar. A borda da frente usa mola rígida e a de trás, mola suave. O trilho muda de cor ao ligar."),
@@ -879,8 +958,14 @@
     extra(portrait, "Particle portrait", "Retrato de partículas", "canvas sampling", "A portrait built from thousands of small particles. The cursor scatters them and they return to place.", "Retrato formado por milhares de pequenas partículas. O cursor espalha e elas voltam ao lugar."),
     extra(filling, "Scroll fill", "Scroll que enche", "scroll linked", "A shape that fills like rising liquid as you scroll. The fill matches the scroll percentage. Example: a coffee shop page where a cup fills while you scroll.", "Forma que enche como líquido ao rolar. O nível acompanha a porcentagem da rolagem. Exemplo: site de café onde a xícara enche ao rolar."),
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
-    extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio.")
+    extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
+    extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
+      "A canvas pixel grid lights up under the pointer and fades gradually. Put a canvas after the body opens, fixed to the viewport behind content with position relative and z-index 1. In JavaScript use 34 px cells, base RGB 22,32,28 and glow RGB 181,255,217. Light the hovered cell at 1 and its four neighbors at 0.35. Interpolate pointer movement every 17 px. Draw with requestAnimationFrame and fade by 0.93 per 60 Hz frame, normalized by elapsed time. Use devicePixelRatio up to 2, resize the canvas with the viewport, support pointer events and reduced motion.",
+      "Uma grade de pixels no canvas acende sob o ponteiro e desaparece aos poucos. Coloque um canvas após abrir o body, fixo na tela atrás do conteúdo, que usa position relative e z-index 1. No JavaScript use células de 34 px, RGB base 22,32,28 e brilho 181,255,217. Acenda a célula em 1 e as quatro vizinhas em 0,35. Interpole o movimento a cada 17 px. Desenhe com requestAnimationFrame e aplique fade 0,93 por quadro a 60 Hz, ajustado pelo tempo. Use devicePixelRatio até 2, redimensione com a tela e suporte ponteiro e movimento reduzido.")
   );
+
+  const gridGlowEntry = animations.find(item => item.factory === gridHoverGlow);
+  gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, color base RGB 22,32,28 y brillo RGB 181,255,217. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
 
   const promptFor = item => (lang === "pt" ? [
     "PERSONALIZE ANTES DE ENVIAR",
@@ -1100,8 +1185,8 @@
     ["All", "Tudo", "Todo", null],
     ["Buttons", "Botões", "Botones", [elastic, hold, magnet, progress, menu, toggle, heart]],
     ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon, typing]],
-    ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax]],
-    ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling]]
+    ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling]],
+    ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow]]
   ];
   let group = 0;
   const find = byId("find");
