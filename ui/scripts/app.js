@@ -1407,6 +1407,9 @@
     byId("presence-label").textContent = "Discord Rich Presence";
     byId("motion-label").textContent = t("Reduce animations", "Reduzir animações", "Reducir animaciones");
     byId("language-label").textContent = t("Language", "Idioma", "Idioma");
+    byId("presence-hint").textContent = t("Show your activity on Discord", "Mostra sua atividade no Discord", "Muestra tu actividad en Discord");
+    byId("motion-hint").textContent = t("Less movement on screen", "Menos movimento na tela", "Menos movimiento en pantalla");
+    byId("language-hint").textContent = t("Text shown in the app", "Textos exibidos no app", "Textos de la aplicación");
     byId("language-setting").options[0].textContent = t("Automatic", "Automático", "Automático");
     byId("presence-setting").checked = presenceEnabled;
     byId("motion-setting").checked = motionReduced;

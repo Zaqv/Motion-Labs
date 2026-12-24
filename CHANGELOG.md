@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7
+
+- Novo visual nas configurações.
+- README com badges.
+
 ## 1.0.6
 
 - Atualização automática assinada.
