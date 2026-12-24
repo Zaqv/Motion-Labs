@@ -1,7 +1,7 @@
 use discord_rich_presence::{activity, DiscordIpc, DiscordIpcClient};
 use serde::Deserialize;
 use std::sync::Mutex;
-use tauri::State;
+use tauri::{Emitter, Manager, State};
 
 const APPLICATION_ID: &str = "1585522709973172309";
 
@@ -46,13 +46,34 @@ pub fn run() {
             use tauri_plugin_updater::UpdaterExt;
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
-                if let Ok(updater) = handle.updater() {
-                    if let Ok(Some(update)) = updater.check().await {
-                        if update.download_and_install(|_, _| {}, || {}).await.is_ok() {
-                            handle.restart();
-                        }
+                let notify = |phase: &str, file: &str, downloaded: u64, total: Option<u64>| {
+                    let _ = handle.emit_to("splash", "update-progress", serde_json::json!({
+                        "phase": phase, "file": file, "downloaded": downloaded, "total": total
+                    }));
+                };
+                let result = async {
+                    let updater = handle.updater().map_err(|e| e.to_string())?;
+                    let update = updater.check().await.map_err(|e| e.to_string())?;
+                    if let Some(update) = update {
+                        let file = update.download_url.path_segments().and_then(|mut s| s.next_back()).unwrap_or("Motion Labs setup").to_string();
+                        let mut downloaded = 0u64;
+                        notify("downloading", &file, 0, None);
+                        let bytes = update.download(|chunk, total| {
+                            downloaded += chunk as u64;
+                            notify("downloading", &file, downloaded, total);
+                        }, || {}).await.map_err(|e| e.to_string())?;
+                        notify("installing", &file, downloaded, Some(downloaded));
+                        update.install(bytes).map_err(|e| e.to_string())?;
+                        handle.restart();
                     }
+                    Ok::<(), String>(())
+                }.await;
+                if result.is_err() {
+                    notify("error", "", 0, None);
+                    std::thread::sleep(std::time::Duration::from_secs(2));
                 }
+                if let Some(main) = handle.get_webview_window("main") { let _ = main.show(); let _ = main.set_focus(); }
+                if let Some(splash) = handle.get_webview_window("splash") { let _ = splash.close(); }
             });
             Ok(())
         })
