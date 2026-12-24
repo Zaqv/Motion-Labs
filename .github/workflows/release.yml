@@ -20,25 +20,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
-      - name: Select release mode
-        id: mode
-        shell: pwsh
-        env:
-          SIGNING_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-        run: |
-          $key = $env:SIGNING_KEY
-          $valid = $false
-          if (-not [string]::IsNullOrWhiteSpace($key)) {
-            if ($key.TrimStart().StartsWith("untrusted comment:")) {
-              $valid = $true
-            } else {
-              try {
-                $decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($key.Trim()))
-                $valid = $decoded.StartsWith("untrusted comment:")
-              } catch { $valid = $false }
-            }
-          }
-          "signed=$($valid.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
       - name: Read release notes
         id: notes
         shell: pwsh
@@ -50,12 +31,8 @@ jobs:
           if (-not $match.Success) { throw "Missing changelog for $version" }
           "body<<RELEASE_NOTES" >> $env:GITHUB_OUTPUT
           $match.Groups[1].Value.Trim() >> $env:GITHUB_OUTPUT
-          if ('${{ steps.mode.outputs.signed }}' -ne 'true') {
-            "**Manual installation:** the automatic updater signature is unavailable for this release." >> $env:GITHUB_OUTPUT
-          }
           "RELEASE_NOTES" >> $env:GITHUB_OUTPUT
       - name: Build signed release
-        if: steps.mode.outputs.signed == 'true'
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -69,17 +46,3 @@ jobs:
           prerelease: false
           uploadUpdaterJson: true
           args: --target x86_64-pc-windows-msvc
-      - name: Build manual release
-        if: steps.mode.outputs.signed != 'true'
-        uses: tauri-apps/tauri-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tagName: ${{ github.ref_name }}
-          releaseName: Motion Labs ${{ github.ref_name }}
-          releaseBody: ${{ steps.notes.outputs.body }}
-          releaseDraft: false
-          prerelease: false
-          uploadUpdaterJson: false
-          args: --target x86_64-pc-windows-msvc --config src-tauri/tauri.manual.conf.json
-
