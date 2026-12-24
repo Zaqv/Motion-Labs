@@ -1,6 +1,6 @@
 [package]
 name = "motion-labs"
-version = "1.0.2"
+version = "1.0.3"
 description = "Motion Labs desktop app"
 authors = ["Zaqv43"]
 edition = "2021"

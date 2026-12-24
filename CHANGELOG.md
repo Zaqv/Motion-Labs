@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 - Adicionado Grid hover glow com trilha de pixels no canvas.
 - Atualizada a resposta sobre a versão desktop na FAQ da wiki.
