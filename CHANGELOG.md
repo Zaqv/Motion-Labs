@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Adicionadas configurações de Rich Presence, idioma e redução de animações.
+- A preferência de Rich Presence é mantida ao reabrir o aplicativo.
+- Removida a etapa de copiar prompt do guia.
+- Wiki com banner para prévias de links e nova pergunta sobre o aviso do Windows.
+- Atualizada a resposta sobre novos efeitos.
+
 ## 1.0.1
 
 - Interface visual restaurada com as animações e o guia anteriores.

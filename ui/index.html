@@ -18,6 +18,7 @@
       <button class="ghost" id="guide" type="button"></button>
       <div class="lang" id="lang" role="group" aria-label="Language"><i></i><button type="button" data-lang="en">ENG</button><button type="button" data-lang="pt">PT-BR</button><button type="button" data-lang="es">ES</button></div>
       <button class="ghost" id="reset-all" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg><span></span></button>
+      <button class="ghost" id="settings-open" type="button"></button>
     </div>
     <h2 class="title" id="title"></h2>
     <p class="desc" id="tagline"></p>
@@ -30,6 +31,14 @@
 <dialog id="intro" class="intro" aria-labelledby="intro-title"><h2 id="intro-title"></h2><div id="intro-body"></div><div class="row"><button type="button" class="ghost" id="intro-guide"></button><button type="button" class="ghost" id="intro-close"></button></div></dialog>
 
 <dialog id="site" aria-label="Café"></dialog>
+
+<dialog id="settings" class="composer settings" aria-labelledby="settings-title">
+  <div class="dialog-head"><h2 id="settings-title"></h2><button type="button" class="ghost" id="settings-close"></button></div>
+  <label class="setting-row"><span id="presence-label"></span><input type="checkbox" id="presence-setting"></label>
+  <label class="setting-row"><span id="motion-label"></span><input type="checkbox" id="motion-setting"></label>
+  <label class="setting-row"><span id="language-label"></span><select id="language-setting"><option value="auto">Auto</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label>
+  <details class="settings-note"><summary>···</summary><p id="settings-joke"></p></details>
+</dialog>
 
 <dialog id="composer" class="composer" aria-labelledby="composer-title">
   <div class="dialog-head"><h2 id="composer-title"></h2><button type="button" class="ghost icon-btn" id="composer-close"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>

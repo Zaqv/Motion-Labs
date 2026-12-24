@@ -20,6 +20,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
+      - name: Read release notes
+        id: notes
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $pattern = '(?ms)^## ' + [regex]::Escape($version) + '\s*\r?\n(.*?)(?=^## |\z)'
+          $match = [regex]::Match($changelog, $pattern)
+          if (-not $match.Success) { throw "Missing changelog for $version" }
+          "body<<RELEASE_NOTES" >> $env:GITHUB_OUTPUT
+          $match.Groups[1].Value.Trim() >> $env:GITHUB_OUTPUT
+          "RELEASE_NOTES" >> $env:GITHUB_OUTPUT
       - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,7 +40,8 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Motion Labs ${{ github.ref_name }}
-          releaseDraft: true
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: false
           prerelease: false
           uploadUpdaterJson: true
           args: --target x86_64-pc-windows-msvc

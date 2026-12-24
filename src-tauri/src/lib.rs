@@ -5,7 +5,21 @@ use tauri::{Emitter, Manager, State};
 
 const APPLICATION_ID: &str = "1585522709973172309";
 
-struct RpcState(Mutex<Option<DiscordIpcClient>>, i64);
+struct RpcState(Mutex<Option<DiscordIpcClient>>, i64, Mutex<bool>);
+
+#[tauri::command]
+fn set_presence_enabled(enabled: bool, rpc: State<'_, RpcState>) -> Result<(), String> {
+    let mut active = rpc.2.lock().map_err(|_| "RPC lock failed".to_string())?;
+    let mut client = rpc.0.lock().map_err(|_| "RPC lock failed".to_string())?;
+    *active = enabled;
+    if !enabled {
+        if let Some(mut connected) = client.take() {
+            let _ = connected.clear_activity();
+            let _ = connected.close();
+        }
+    }
+    Ok(())
+}
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -17,6 +31,8 @@ struct PresenceUpdate {
 
 #[tauri::command]
 fn update_presence(update: PresenceUpdate, rpc: State<'_, RpcState>) -> Result<(), String> {
+    let enabled = rpc.2.lock().map_err(|_| "RPC lock failed".to_string())?;
+    if !*enabled { return Ok(()); }
     let mut current = rpc.0.lock().map_err(|_| "RPC lock failed".to_string())?;
     if current.is_none() {
         let mut client = DiscordIpcClient::new(APPLICATION_ID);
@@ -41,9 +57,9 @@ fn update_presence(update: PresenceUpdate, rpc: State<'_, RpcState>) -> Result<(
 pub fn run() {
     tauri::Builder::default()
         .manage(RpcState(Mutex::new(None), std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs() as i64))
+            .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs() as i64, Mutex::new(true)))
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .invoke_handler(tauri::generate_handler![update_presence])
+        .invoke_handler(tauri::generate_handler![update_presence, set_presence_enabled])
         .setup(|app| {
             use tauri_plugin_updater::UpdaterExt;
             let handle = app.handle().clone();

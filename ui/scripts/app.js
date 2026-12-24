@@ -1,5 +1,17 @@
 (() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const systemReduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const readSetting = (key, fallback) => {
+    try { return localStorage.getItem("motion-labs-" + key) ?? fallback; } catch { return fallback; }
+  };
+  const saveSetting = (key, value) => {
+    try { localStorage.setItem("motion-labs-" + key, value); } catch {}
+  };
+  let presenceEnabled = readSetting("presence", "on") === "on";
+  let motionReduced = readSetting("reduced-motion", "off") === "on";
+  let preferredLanguage = readSetting("language", "auto");
+  const reduced = { get matches() { return systemReduced.matches || motionReduced; } };
+  const applyMotionSetting = () => document.documentElement.classList.toggle("reduce-motion", motionReduced);
+  applyMotionSetting();
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, t) => a + (b - a) * t;
   let uid = 0;
@@ -10,7 +22,7 @@
     if (/^es(?:[-_]|$)/i.test(primary)) return "es";
     return "en";
   };
-  let lang = detectLanguage();
+  let lang = ["en", "pt", "es"].includes(preferredLanguage) ? preferredLanguage : detectLanguage();
   const spanishText = {
     "Press me":"Púlsame", "0 clicks":"0 clics", "1 click":"1 clic", "clicks":"clics",
     "Hold to delete":"Mantén para eliminar", "Release early to cancel":"Suelta antes para cancelar", "Deleted":"Eliminado", "Tap to start over":"Toca para empezar de nuevo",
@@ -964,7 +976,6 @@
     copyText();
   };
   byId("composer-close").addEventListener("click", () => composer.close());
-  composer.addEventListener("close", () => { if (step === 3) showStep(step + 1); });
   composerCopy.addEventListener("click", copyText);
 
   const cards = animations.map((item, index) => {
@@ -1300,7 +1311,27 @@
     label(byId("focus-close"), t("Close", "Fechar", "Cerrar"));
     label(byId("composer-close"), t("Close", "Fechar", "Cerrar"));
     label(byId("profile"), t("Open Zaqv43's profile", "Abrir perfil de Zaqv43", "Abrir el perfil de Zaqv43"));
+    updateSettingsLabels();
   };
+
+  function updateSettingsLabels() {
+    const settingsName = t("Settings", "Configurações", "Configuración");
+    byId("settings-open").textContent = settingsName;
+    byId("settings-title").textContent = settingsName;
+    byId("settings-close").textContent = t("Close", "Fechar", "Cerrar");
+    byId("presence-label").textContent = "Discord Rich Presence";
+    byId("motion-label").textContent = t("Reduce animations", "Reduzir animações", "Reducir animaciones");
+    byId("language-label").textContent = t("Language", "Idioma", "Idioma");
+    byId("language-setting").options[0].textContent = t("Automatic", "Automático", "Automático");
+    byId("presence-setting").checked = presenceEnabled;
+    byId("motion-setting").checked = motionReduced;
+    byId("language-setting").value = preferredLanguage;
+    byId("settings-joke").textContent = t(
+      "These settings only exist because of Rich Presence. Settings in an app that mostly shows demos are practically useless '-'.",
+      "Essas configurações só existem por causa do Rich Presence. Configurações num app que só tem demonstrações são praticamente inúteis '-'.",
+      "Estos ajustes solo existen por el Rich Presence. Los ajustes en una app de demostraciones son prácticamente inútiles '-'."
+    );
+  }
 
   const profile = byId("profile");
   if (PROFILE_URL) profile.href = PROFILE_URL;
@@ -1388,11 +1419,10 @@
     [() => byId("find"), () => t("Search", "Buscar", "Buscar"), () => t("Type a name to find an effect.", "Digite um nome para encontrar um efeito.", "Escribe un nombre para encontrar un efecto.")],
     [() => catOpen ? cat : catTrigger, () => t("Categories", "Categorias", "Categorías"), () => t("Open the menu and pick one.", "Abra o menu e escolha uma.", "Abre el menú y elige una.")],
     [() => demo().card.querySelector(".stage"), () => t("Live demos", "Demonstrações", "Demostraciones"), () => t("Every card works. Try this switch.", "Todos os cards funcionam. Experimente este interruptor.", "Todas las tarjetas funcionan. Prueba este interruptor."), () => demo().instance.play()],
-    [() => demo().card.querySelector(".copy-prompt"), () => t("Copy prompt", "Copiar prompt", "Copiar prompt"), () => t("Click it, fill in the [brackets], paste into your AI.", "Clique, preencha os [colchetes] e cole na sua IA.", "Haz clic, completa los [corchetes] y pégalo en tu IA.")],
     [() => demo().card.querySelector(".expand"), () => t("Focus view", "Ver em destaque", "Vista ampliada"), () => t("Open any effect in a bigger stage.", "Abra qualquer efeito em uma área maior.", "Abre cualquier efecto en un espacio más grande.")],
     [() => fillCard.card.querySelector(".open-site"), () => t("Demo site", "Site de demonstração", "Sitio de demostración"), () => t("Open the coffee shop and scroll to fill it.", "Abra a cafeteria e role para enchê-la.", "Abre la cafetería y desplázate para llenarla.")]
   ];
-  const stepMoods = ["neutral", "neutral", "happy", "happy", "neutral", "happy"];
+  const stepMoods = ["neutral", "neutral", "happy", "neutral", "happy"];
   let step = -1;
   const placeGuideOnTop = () => {
     const dialogs = [...document.querySelectorAll("dialog[open]")];
@@ -1468,7 +1498,6 @@
   };
   document.addEventListener("click", e => {
     if (step <= 0) return;
-    if (step === 3 && e.target.closest(".copy-prompt")) return;
     if (step === steps.length - 1 && e.target.closest(".open-site")) return;
     advance(e, step === steps.length - 1 ? 0 : 900);
   }, true);
@@ -1487,8 +1516,7 @@
     byId("intro-close").textContent = t("Explore", "Explorar", "Explorar");
     if (!intro.open) intro.showModal();
   };
-  langButtons.forEach(button => button.addEventListener("click", () => {
-    const nextLanguage = button.dataset.lang;
+  const changeLanguage = nextLanguage => {
     if (!["en", "pt", "es"].includes(nextLanguage) || nextLanguage === lang) return;
     lang = nextLanguage;
     applyLanguage();
@@ -1496,7 +1524,34 @@
     writeNav();
     if (intro.open) showIntro();
     if (step >= 0) showStep(step);
+  };
+  langButtons.forEach(button => button.addEventListener("click", () => {
+    preferredLanguage = button.dataset.lang;
+    saveSetting("language", preferredLanguage);
+    changeLanguage(preferredLanguage);
+    updateSettingsLabels();
   }));
+  const settings = byId("settings");
+  byId("settings-open").addEventListener("click", () => { updateSettingsLabels(); settings.showModal(); });
+  byId("settings-close").addEventListener("click", () => settings.close());
+  byId("presence-setting").addEventListener("change", async event => {
+    presenceEnabled = event.target.checked;
+    saveSetting("presence", presenceEnabled ? "on" : "off");
+    lastPresence = "";
+    await applyPresenceSetting();
+    if (presenceEnabled) syncDiscordPresence();
+  });
+  byId("motion-setting").addEventListener("change", event => {
+    motionReduced = event.target.checked;
+    saveSetting("reduced-motion", motionReduced ? "on" : "off");
+    applyMotionSetting();
+  });
+  byId("language-setting").addEventListener("change", event => {
+    preferredLanguage = event.target.value;
+    saveSetting("language", preferredLanguage);
+    changeLanguage(preferredLanguage === "auto" ? detectLanguage() : preferredLanguage);
+    updateSettingsLabels();
+  });
   byId("intro-guide").addEventListener("click", startTour);
   byId("intro-close").addEventListener("click", () => intro.close());
   guideButton.addEventListener("click", startTour);
@@ -1557,9 +1612,14 @@
 
   let lastPresence = "";
   let presenceTimer = 0;
+  const applyPresenceSetting = async () => {
+    try { await window.__TAURI__?.core?.invoke("set_presence_enabled", { enabled: presenceEnabled }); } catch {}
+  };
   const syncDiscordPresence = () => {
     clearTimeout(presenceTimer);
+    if (!presenceEnabled) return;
     presenceTimer = setTimeout(async () => {
+      if (!presenceEnabled) return;
       const invoke = window.__TAURI__?.core?.invoke;
       if (!invoke) return;
       let detail = t("Idle", "Inativo", "Inactivo");
@@ -1582,13 +1642,13 @@
         await invoke("update_presence", { update: payload });
       } catch {
         lastPresence = "";
-        setTimeout(syncDiscordPresence, 15000);
+        if (presenceEnabled) setTimeout(syncDiscordPresence, 15000);
       }
     }, 180);
   };
   const presenceObserver = new MutationObserver(syncDiscordPresence);
   [composer, dialog, site].forEach(element => presenceObserver.observe(element, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true }));
   presenceObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  syncDiscordPresence();
+  applyPresenceSetting().then(syncDiscordPresence);
   addEventListener("resize", fit);
 })();

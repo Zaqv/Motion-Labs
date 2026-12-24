@@ -312,3 +312,11 @@ body,.wrap,.side,.stage{background:#000}
 .find-text{position:absolute;inset:1px 15px;overflow:hidden;pointer-events:none;line-height:40px;white-space:pre;color:var(--text)}
 .find-text>span{display:inline-block}
 .find-text>span>span{display:inline-block;white-space:pre}
+.settings{width:min(440px,calc(100vw - 32px))}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #303030;font-size:14px}
+.setting-row input{width:18px;height:18px;accent-color:#fff}
+.setting-row select{background:#161616;color:#fff;border:1px solid #383838;border-radius:8px;padding:7px}
+.settings-note{margin-top:16px;color:#888;font-size:12px}
+.settings-note summary{cursor:pointer;width:max-content}
+.settings-note p{line-height:1.5}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
