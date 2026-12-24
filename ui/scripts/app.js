@@ -1735,5 +1735,54 @@
   [composer, dialog, site].forEach(element => presenceObserver.observe(element, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true }));
   presenceObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   applyPresenceSetting().then(syncDiscordPresence);
+
+  const releaseNotice = byId("release-notice");
+  const isNewerRelease = (remote, installed) => {
+    const parse = value => /^v?(\d+)\.(\d+)\.(\d+)$/.exec(value.trim())?.slice(1).map(Number);
+    const a = parse(remote), b = parse(installed);
+    if (!a || !b) return false;
+    for (let i = 0; i < 3; i++) {
+      if (a[i] !== b[i]) return a[i] > b[i];
+    }
+    return false;
+  };
+  const checkPublishedRelease = async () => {
+    const getVersion = window.__TAURI__?.app?.getVersion;
+    if (!getVersion) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const installed = await getVersion();
+      const response = await fetch("https://api.github.com/repos/Zaqv/Motion-Labs/releases/latest", {
+        signal: controller.signal, headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      if (!isNewerRelease(release.tag_name || "", installed) ||
+          !release.assets?.some(asset => /setup\.exe$/i.test(asset.name))) return;
+      const version = release.tag_name;
+      byId("release-title").textContent = t("Update available", "Atualização disponível", "Actualización disponible");
+      byId("release-description").textContent = t(
+        `Motion Labs ${version} is available. Open the official release page to download the installer.`,
+        `Motion Labs ${version} está disponível. Abra a página oficial para baixar o instalador.`,
+        `Motion Labs ${version} está disponible. Abre la página oficial para descargar el instalador.`
+      );
+      byId("release-later").textContent = t("Later", "Depois", "Más tarde");
+      byId("release-open").textContent = t("Open release page", "Abrir página da release", "Abrir página de la versión");
+      releaseNotice.showModal();
+    } catch {
+      // An unavailable network should never prevent the app from opening.
+    } finally { clearTimeout(timeout); }
+  };
+  byId("release-later").addEventListener("click", () => releaseNotice.close());
+  byId("release-open").addEventListener("click", async () => {
+    try {
+      await window.__TAURI__.core.invoke("open_release_page");
+      releaseNotice.close();
+    } catch {
+      byId("release-status").textContent = t("Could not open the release page.", "Não foi possível abrir a página da release.", "No se pudo abrir la página de la versión.");
+    }
+  });
+  checkPublishedRelease();
   addEventListener("resize", fit);
 })();

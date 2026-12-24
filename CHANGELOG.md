@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+- Corrigido o aviso de novas versões quando a release não tem manifesto do atualizador.
+- O aviso abre a página oficial de releases para instalação manual.
+- O workflow publica um instalador manual quando a assinatura do atualizador está indisponível.
+- Removido o aviso de compilação do campo de idioma não utilizado.
+
 ## 1.0.3
 
 - Adicionado Grid hover glow com trilha de pixels no canvas.

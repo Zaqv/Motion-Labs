@@ -24,9 +24,22 @@ fn set_presence_enabled(enabled: bool, rpc: State<'_, RpcState>) -> Result<(), S
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct PresenceUpdate {
-    language: String,
     detail: Option<String>,
     state: Option<String>,
+}
+
+#[tauri::command]
+fn open_release_page() -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("explorer.exe")
+            .arg("https://github.com/Zaqv/Motion-Labs/releases/latest")
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        Ok(())
+    }
+    #[cfg(not(target_os = "windows"))]
+    Err("Opening the release page is supported on Windows.".into())
 }
 
 #[tauri::command]
@@ -59,7 +72,7 @@ pub fn run() {
         .manage(RpcState(Mutex::new(None), std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs() as i64, Mutex::new(true)))
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .invoke_handler(tauri::generate_handler![update_presence, set_presence_enabled])
+        .invoke_handler(tauri::generate_handler![update_presence, set_presence_enabled, open_release_page])
         .setup(|app| {
             use tauri_plugin_updater::UpdaterExt;
             let handle = app.handle().clone();
@@ -86,10 +99,9 @@ pub fn run() {
                     }
                     Ok::<(), String>(())
                 }.await;
-                if result.is_err() {
-                    notify("error", "", 0, None);
-                    std::thread::sleep(std::time::Duration::from_secs(2));
-                }
+                // Manual releases may not have an updater manifest. The main
+                // window checks GitHub release metadata and can offer a download.
+                if result.is_err() { notify("manual-check", "", 0, None); }
                 if let Some(main) = handle.get_webview_window("main") { let _ = main.show(); let _ = main.set_focus(); }
                 if let Some(splash) = handle.get_webview_window("splash") { let _ = splash.close(); }
             });

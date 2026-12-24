@@ -7,7 +7,10 @@ progress.classList.add('checking');
 window.__TAURI__?.event?.listen('update-progress', ({payload}) => {
   progress.classList.remove('checking');
   file.textContent = payload.file || '';
-  if (payload.phase === 'error') {
+  if (payload.phase === 'manual-check') {
+    phase.textContent = 'Abrindo o app para verificar a versão disponível…';
+    percent.textContent = '';
+  } else if (payload.phase === 'error') {
     phase.textContent = 'Não foi possível verificar ou instalar a atualização. Abrindo o app…';
     percent.textContent = '';
   } else if (payload.phase === 'installing') {

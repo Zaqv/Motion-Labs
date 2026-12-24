@@ -32,6 +32,13 @@
 
 <dialog id="site" aria-label="Café"></dialog>
 
+<dialog id="release-notice" class="composer settings" aria-labelledby="release-title">
+  <div class="dialog-head"><h2 id="release-title"></h2></div>
+  <p id="release-description"></p>
+  <div class="row"><button type="button" class="ghost" id="release-later"></button><button type="button" class="ghost" id="release-open"></button></div>
+  <p id="release-status" role="status"></p>
+</dialog>
+
 <dialog id="settings" class="composer settings" aria-labelledby="settings-title">
   <div class="dialog-head"><h2 id="settings-title"></h2><button type="button" class="ghost" id="settings-close"></button></div>
   <label class="setting-row"><span id="presence-label"></span><input type="checkbox" id="presence-setting"></label>
