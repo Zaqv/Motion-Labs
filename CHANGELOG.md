@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9
+
+- VersÃ£o apenas para testes. NÃ£o muda nada no app.
+
 ## 1.0.8
 
 - Prompts agora adaptam o efeito ao projeto de quem usa.
