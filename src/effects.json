@@ -1,0 +1,359 @@
+[
+  {
+    "kind": "elastic",
+    "en": {
+      "title": "Elastic button",
+      "desc": "Squashes on press and wobbles back like jelly.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Elastic button. Squashes on press and wobbles back like jelly. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Botão elástico",
+      "desc": "Comprime no toque e devolve como gelatina.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Botão elástico. Comprime no toque e devolve como gelatina. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Botón elástico",
+      "desc": "Se comprime al pulsarlo y rebota como gelatina.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Botón elástico. Se comprime al pulsarlo y rebota como gelatina. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "hold",
+    "en": {
+      "title": "Hold to confirm",
+      "desc": "A destructive action needs 1.5 s of pressure.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Hold to confirm. A destructive action needs 1.5 s of pressure. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Segurar para confirmar",
+      "desc": "Ação destrutiva exige 1,5 s de pressão.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Segurar para confirmar. Ação destrutiva exige 1,5 s de pressão. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Mantén para confirmar",
+      "desc": "Una acción delicada requiere mantener pulsado durante 1,5 s.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Mantén para confirmar. Una acción delicada requiere mantener pulsado durante 1,5 s. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "magnet",
+    "en": {
+      "title": "Magnetic button",
+      "desc": "Follows the cursor with an elastic delay.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Magnetic button. Follows the cursor with an elastic delay. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Botão ímã",
+      "desc": "Segue o cursor com atraso elástico.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Botão ímã. Segue o cursor com atraso elástico. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Botón magnético",
+      "desc": "Sigue el cursor con un retraso elástico.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Botón magnético. Sigue el cursor con un retraso elástico. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "tabs",
+    "en": {
+      "title": "Sliding tabs",
+      "desc": "The leading edge arrives before the trailing one.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Sliding tabs. The leading edge arrives before the trailing one. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Aba deslizante",
+      "desc": "A borda dianteira chega antes da traseira.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Aba deslizante. A borda dianteira chega antes da traseira. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Pestañas deslizantes",
+      "desc": "El borde delantero llega antes que el trasero.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Pestañas deslizantes. El borde delantero llega antes que el trasero. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "skeleton",
+    "en": {
+      "title": "Load and reveal",
+      "desc": "The skeleton turns into content in a cascade.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Load and reveal. The skeleton turns into content in a cascade. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Carregar e revelar",
+      "desc": "O esqueleto vira conteúdo em cascata.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Carregar e revelar. O esqueleto vira conteúdo em cascata. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Cargar y revelar",
+      "desc": "El esqueleto se transforma en contenido en cascada.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Cargar y revelar. El esqueleto se transforma en contenido en cascada. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "progress",
+    "en": {
+      "title": "Button to progress",
+      "desc": "Shrinks into a bar and ends in confirmation.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Button to progress. Shrinks into a bar and ends in confirmation. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Botão vira progresso",
+      "desc": "Encolhe em barra e termina em confirmação.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Botão vira progresso. Encolhe em barra e termina em confirmação. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Botón de progreso",
+      "desc": "Se reduce a una barra y termina con una confirmación.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Botón de progreso. Se reduce a una barra y termina con una confirmación. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "menu",
+    "en": {
+      "title": "Menu born from button",
+      "desc": "The surface itself grows into a menu.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Menu born from button. The surface itself grows into a menu. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Menu que nasce do botão",
+      "desc": "A própria superfície cresce até virar menu.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Menu que nasce do botão. A própria superfície cresce até virar menu. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Menú que nace del botón",
+      "desc": "El propio botón crece para convertirse en un menú.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Menú que nace del botón. El propio botón crece para convertirse en un menú. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "search",
+    "en": {
+      "title": "Expanding search",
+      "desc": "The magnifier stretches into a search field.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Expanding search. The magnifier stretches into a search field. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Busca que abre",
+      "desc": "A lupa estica em um campo de pesquisa.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Busca que abre. A lupa estica em um campo de pesquisa. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Búsqueda expansible",
+      "desc": "La lupa se estira para convertirse en un campo de búsqueda.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Búsqueda expansible. La lupa se estira para convertirse en un campo de búsqueda. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "balloon",
+    "en": {
+      "title": "Weighted balloon",
+      "desc": "The balloon lags, tilts and swings.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Weighted balloon. The balloon lags, tilts and swings. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Balão com peso",
+      "desc": "O balão atrasa, inclina e balança.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Balão com peso. O balão atrasa, inclina e balança. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Globo con peso",
+      "desc": "El globo se retrasa, se inclina y se balancea.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Globo con peso. El globo se retrasa, se inclina y se balancea. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "heart",
+    "en": {
+      "title": "Liquid heart",
+      "desc": "Fills with waves that slowly calm down.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Liquid heart. Fills with waves that slowly calm down. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Coração líquido",
+      "desc": "Enche com ondas que se acalmam.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Coração líquido. Enche com ondas que se acalmam. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Corazón líquido",
+      "desc": "Se llena de ondas que se calman poco a poco.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Corazón líquido. Se llena de ondas que se calman poco a poco. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Elastic toggle",
+      "desc": "An on/off switch whose knob stretches toward the other side.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Elastic toggle. An on/off switch whose knob stretches toward the other side. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Interruptor elástico",
+      "desc": "Interruptor cuja bolinha estica ao mudar.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Interruptor elástico. Interruptor cuja bolinha estica ao mudar. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Interruptor elástico",
+      "desc": "El control se estira hacia el otro lado al cambiar.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Interruptor elástico. El control se estira hacia el otro lado al cambiar. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Exploded view",
+      "desc": "A realistic phone that splits into its parts on hover.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Exploded view. A realistic phone that splits into its parts on hover. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Vista explodida",
+      "desc": "Celular realista que se separa em peças ao passar o mouse.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Vista explodida. Celular realista que se separa em peças ao passar o mouse. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Vista explotada",
+      "desc": "Un teléfono se separa en piezas en una animación 3D.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Vista explotada. Un teléfono se separa en piezas en una animación 3D. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Spotlight cursor",
+      "desc": "A dark page lit by a circle that follows the cursor.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Spotlight cursor. A dark page lit by a circle that follows the cursor. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Modo lanterna",
+      "desc": "Página escura iluminada por um círculo no cursor.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Modo lanterna. Página escura iluminada por um círculo no cursor. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Cursor linterna",
+      "desc": "Un círculo de luz sigue el cursor sobre una página oscura.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Cursor linterna. Un círculo de luz sigue el cursor sobre una página oscura. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Particle portrait",
+      "desc": "A portrait built from thousands of small particles.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Particle portrait. A portrait built from thousands of small particles. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Retrato de partículas",
+      "desc": "Retrato formado por milhares de pequenas partículas.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Retrato de partículas. Retrato formado por milhares de pequenas partículas. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Retrato de partículas",
+      "desc": "Miles de partículas forman un retrato y se dispersan con el cursor.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Retrato de partículas. Miles de partículas forman un retrato y se dispersan con el cursor. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Scroll fill",
+      "desc": "A shape that fills like rising liquid as you scroll.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Scroll fill. A shape that fills like rising liquid as you scroll. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Scroll que enche",
+      "desc": "Forma que enche como líquido ao rolar.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Scroll que enche. Forma que enche como líquido ao rolar. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Relleno al desplazar",
+      "desc": "La forma se llena como un líquido al desplazarte.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Relleno al desplazar. La forma se llena como un líquido al desplazarte. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "Smooth typing",
+      "desc": "Text that appears softly while you write.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for Smooth typing. Text that appears softly while you write. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Smooth typing",
+      "desc": "Text that appears softly while you write.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Smooth typing. Text that appears softly while you write. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Escritura suave",
+      "desc": "El texto aparece con suavidad mientras escribes.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Escritura suave. El texto aparece con suavidad mientras escribes. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  },
+  {
+    "kind": "factory",
+    "en": {
+      "title": "3D parallax",
+      "desc": "Elements placed at different depths.",
+      "spec": "",
+      "brief": "Create a native Rust interface using egui for 3D parallax. Elements placed at different depths. Include interactive controls, smooth animation and a clear demonstration."
+    },
+    "pt": {
+      "title": "Paralaxe 3D",
+      "desc": "Elementos separados em profundidades diferentes.",
+      "spec": "",
+      "brief": "Crie uma interface nativa em Rust com egui para Paralaxe 3D. Elementos separados em profundidades diferentes. Inclua controles interativos, animação suave e uma demonstração clara."
+    },
+    "es": {
+      "title": "Paralaje 3D",
+      "desc": "Las capas se mueven a distintas velocidades para crear profundidad.",
+      "spec": "",
+      "brief": "Crea una interfaz nativa en Rust con egui para Paralaje 3D. Las capas se mueven a distintas velocidades para crear profundidad. Incluye controles interactivos, animación suave y una demostración clara."
+    }
+  }
+]

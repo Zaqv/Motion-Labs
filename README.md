@@ -1,33 +1,25 @@
 # Motion Labs
 
-Aplicativo Windows com Tauri e Rust. A interface fica separada em `web/index.html`, `web/styles/main.css` e `web/scripts/app.js`.
+Aplicativo nativo para Windows, escrito em Rust. Explore efeitos de movimento, interaja com demonstrações e copie os prompts dos efeitos.
 
-## Discord
+## Executar
 
-O RPC usa o Application ID `1585522709973172309` e o PNG direto do mascote neutro. O Discord Desktop precisa estar aberto. Os textos de atividade acompanham o idioma escolhido no app. Não é necessário token de bot.
-
-## Compilar no Windows
-
-Instale Node.js, Rust com a ferramenta MSVC e Visual Studio Build Tools com C++ e Windows SDK. Na raiz:
+Instale Rust com a ferramenta MSVC e o Windows SDK. Na raiz do projeto:
 
 ```powershell
-npm ci
-npm run dev
+cargo run
 ```
 
-Para gerar o instalador assinado, configure `TAURI_SIGNING_PRIVATE_KEY` com o caminho da chave privada e execute `npm run build`. O setup fica em `src-tauri/target/release/bundle/nsis/`.
+Para compilar a versão otimizada, use `cargo build --release`.
 
-## Atualizações pelo GitHub
+## Atualizações
 
-O app consulta `Zaqv/Motion-Labs` ao iniciar. O workflow `.github/workflows/release.yml` gera o setup, a assinatura e `latest.json` ao enviar uma tag `v*`. Publique o rascunho da release para disponibilizar a atualização. O repositório precisa ser acessível sem login para esse endpoint.
+O aplicativo verifica a release mais recente ao iniciar. O instalador precisa estar assinado com a chave correspondente a `assets/updater.pub`. O manifesto `latest.json` deve incluir a versão, a URL do instalador e sua assinatura.
 
-Nas configurações do repositório, em **Settings → Secrets and variables → Actions**, crie `TAURI_SIGNING_PRIVATE_KEY` com o conteúdo da chave privada gerada para esta instalação. Se houver senha, configure também `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. A chave pública já está em `src-tauri/tauri.conf.json`. Nunca publique a chave privada. Guarde uma cópia segura: futuras versões precisam da mesma chave.
+## Registro obrigatório de mudanças
 
-Antes de criar uma versão, atualize a versão em `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` e `package.json`, atualize os arquivos de lock e crie uma tag correspondente, por exemplo `v0.1.1`.
+Toda atualização deve incluir uma entrada em `CHANGELOG.md` com a versão, a data, as mudanças e correções. Atualize a versão em `Cargo.toml` antes de criar a release. Publique o registro junto com os arquivos da versão.
 
-## Site de apresentação
+## Créditos
 
-O site está em `docs/index.html`, com estilos em `docs/styles.css` e código em `docs/site.js`. Abra o HTML no navegador para visualizar. O botão de download consulta a última release pública de `Zaqv/Motion-Labs` e procura o instalador Windows.
-
-Para publicar pelo GitHub Pages, abra **Settings → Pages**, selecione **Deploy from a branch** e escolha a branch principal e a pasta **/docs**. O endereço do site aparecerá nessa página após a publicação.
-
+Motion Labs por Zaqv43. A wiki está em `docs/`.
