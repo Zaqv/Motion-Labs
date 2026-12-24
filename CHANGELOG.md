@@ -1,9 +1,12 @@
 # Changelog
 
-## 1.0.7
+## 1.0.8
 
+- Prompts agora adaptam o efeito ao projeto de quem usa.
 - Novo visual nas configurações.
 - README com badges.
+- Wiki em preto e branco, com barra de rolagem própria.
+- Abas deslizantes e botão de progresso na wiki.
 
 ## 1.0.6
 

@@ -960,31 +960,28 @@
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
     extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
-      "A canvas pixel grid lights up under the pointer and fades gradually. Put a canvas after the body opens, fixed to the viewport behind content with position relative and z-index 1. In JavaScript use 34 px cells, base RGB 22,32,28 and glow RGB 255,255,255. Light the hovered cell at 1 and its four neighbors at 0.35. Interpolate pointer movement every 17 px. Draw with requestAnimationFrame and fade by 0.93 per 60 Hz frame, normalized by elapsed time. Use devicePixelRatio up to 2, resize the canvas with the viewport, support pointer events and reduced motion.",
-      "Uma grade de pixels no canvas acende sob o ponteiro e desaparece aos poucos. Coloque um canvas após abrir o body, fixo na tela atrás do conteúdo, que usa position relative e z-index 1. No JavaScript use células de 34 px, RGB base 22,32,28 e brilho 255,255,255. Acenda a célula em 1 e as quatro vizinhas em 0,35. Interpole o movimento a cada 17 px. Desenhe com requestAnimationFrame e aplique fade 0,93 por quadro a 60 Hz, ajustado pelo tempo. Use devicePixelRatio até 2, redimensione com a tela e suporte ponteiro e movimento reduzido.")
+      "A canvas pixel grid lights up under the pointer and fades gradually. Put a canvas after the body opens, fixed to the viewport behind content with position relative and z-index 1. In JavaScript use 34 px cells, a base color close to the background and a glow in the accent color. Light the hovered cell at 1 and its four neighbors at 0.35. Interpolate pointer movement every 17 px. Draw with requestAnimationFrame and fade by 0.93 per 60 Hz frame, normalized by elapsed time. Use devicePixelRatio up to 2, resize the canvas with the viewport, support pointer events and reduced motion.",
+      "Uma grade de pixels no canvas acende sob o ponteiro e desaparece aos poucos. Coloque um canvas após abrir o body, fixo na tela atrás do conteúdo, que usa position relative e z-index 1. No JavaScript use células de 34 px, cor base próxima do fundo e brilho na cor de destaque. Acenda a célula em 1 e as quatro vizinhas em 0,35. Interpole o movimento a cada 17 px. Desenhe com requestAnimationFrame e aplique fade 0,93 por quadro a 60 Hz, ajustado pelo tempo. Use devicePixelRatio até 2, redimensione com a tela e suporte ponteiro e movimento reduzido.")
   );
 
   const gridGlowEntry = animations.find(item => item.factory === gridHoverGlow);
-  gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, color base RGB 22,32,28 y brillo RGB 255,255,255. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
+  gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, un color base cercano al fondo y brillo en el color de acento. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
 
   const promptFor = item => (lang === "pt" ? [
-    "PERSONALIZE ANTES DE ENVIAR",
-    "Meu projeto: [site, app, jogo, portfólio, loja...]\nPlataforma: [HTML, React, Roblox Studio...]\nCores e fontes: [...]\nTextos e imagens: [...]\nOnde o efeito entra: [...]",
+    "Adicione o efeito abaixo ao MEU projeto. Não recrie o exemplo nem faça uma página de demonstração.",
     `EFEITO: ${item.pt.title}`,
     item.pt.brief,
-    "Cores, tamanhos e textos acima são exemplos. Adapte ao meu projeto. Se faltar informação, pergunte antes. Entregue o código completo, responsivo, com suporte a toque."
+    "COMO ADAPTAR\n1. Antes de codar, analise o projeto: tecnologia, cores, fontes, espaçamentos e componentes.\n2. Preserve o comportamento e o movimento descritos. Cores, textos, imagens, tamanhos e cenário são só referência: troque pelos do projeto.\n3. Aplique no elemento existente que mais combina e diga onde aplicou.\n4. Se você não tem acesso ao projeto, pergunte sobre ele antes de escrever código.\n5. Entregue código completo, responsivo, com toque e movimento reduzido."
   ] : lang === "es" ? [
-    "PERSONALIZA ANTES DE ENVIAR",
-    "Mi proyecto: [sitio web, app, juego, portafolio, tienda...]\nPlataforma: [HTML, React, Roblox Studio...]\nColores y fuentes: [...]\nTextos e imágenes: [...]\nDónde se usa el efecto: [...]",
+    "Añade el efecto de abajo a MI proyecto. No recrees el ejemplo ni hagas una página de demostración.",
     `EFECTO: ${item.es.title}`,
     item.es.brief,
-    "Los colores, tamaños y textos son ejemplos. Adáptalos a mi proyecto. Si falta información, pregunta primero. Entrega el código completo y adaptable, con soporte táctil."
+    "CÓMO ADAPTAR\n1. Antes de programar, analiza el proyecto: tecnología, colores, fuentes, espaciado y componentes.\n2. Conserva el comportamiento y el movimiento descritos. Colores, textos, imágenes, tamaños y escenario son solo referencia: usa los del proyecto.\n3. Aplícalo al elemento existente que mejor encaje e indica dónde.\n4. Si no tienes acceso al proyecto, pregunta por él antes de escribir código.\n5. Entrega código completo y adaptable, con soporte táctil y movimiento reducido."
   ] : [
-    "CUSTOMIZE BEFORE SENDING",
-    "My project: [website, app, game, portfolio, store...]\nPlatform: [HTML, React, Roblox Studio...]\nColors and fonts: [...]\nTexts and images: [...]\nWhere the effect goes: [...]",
+    "Add the effect below to MY project. Do not recreate the example or build a demo page.",
     `EFFECT: ${item.en.title}`,
     item.en.brief,
-    "Colors, sizes and texts above are examples. Adapt them to my project. If information is missing, ask first. Deliver complete, responsive code with touch support."
+    "HOW TO ADAPT\n1. Before coding, study the project: stack, colors, fonts, spacing and components.\n2. Keep the described behavior and motion. Colors, texts, images, sizes and scenario are only references: use the project's own.\n3. Apply it to the existing element that fits best and say where.\n4. If you cannot see the project, ask about it before writing code.\n5. Deliver complete, responsive code with touch and reduced motion support."
   ]).join("\n\n");
 
   function mount(stage, factory) {
@@ -1054,7 +1051,7 @@
     byId("composer-title").textContent = item[lang].title;
     composerCopy.textContent = t("Copy again", "Copiar de novo");
     refresh();
-    byId("warn").textContent = t("⚠ Strongly recommended: customize the prompt before using it. Fill in the [brackets] for a far more accurate answer.", "⚠ Fortemente recomendado: personalize o prompt antes de usar. Preencha os [colchetes] para uma resposta muito mais precisa.");
+    byId("warn").textContent = t("Paste it into an AI that can see your project, or describe the project along with it.", "Cole numa IA que veja seu projeto, ou descreva o projeto junto.", "Pégalo en una IA que vea tu proyecto, o describe el proyecto.");
     status.textContent = "";
     composer.showModal();
     composer.animate([{ opacity: 0, transform: "translateY(30px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: ease });
