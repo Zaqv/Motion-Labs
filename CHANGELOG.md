@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Corrigida a resposta em inglês sobre novos efeitos na wiki.
+
 ## 1.0.2
 
 - Adicionadas configurações de Rich Presence, idioma e redução de animações.
