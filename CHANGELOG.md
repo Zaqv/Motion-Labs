@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.17
+
+- Nova publicação da comparação.
+
 ## 1.1.16
 
 - Comparação duro contra suave em quatro efeitos.
