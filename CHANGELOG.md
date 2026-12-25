@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.25
+
+- Visual anterior republicado.
+
 ## 1.1.24
 
 - Visual anterior restaurado.
