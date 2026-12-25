@@ -338,3 +338,9 @@ body,.wrap,.side,.stage{background:#000}
 .stage{border-radius:16px}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.toggle[aria-checked="true"]{background:#34c759}
+.indicator,.track i,.balloon,.balloon::after,.morph .bar{background:#fff}
+.tabs button[aria-selected="true"],.balloon{color:#000}
+.range{accent-color:#fff}
+.water+b{color:#fff;mix-blend-mode:difference}

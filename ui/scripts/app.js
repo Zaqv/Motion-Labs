@@ -360,6 +360,7 @@
     const show = (el, visible) => el.animate([{ opacity: visible ? 0 : 1, transform: `translateY(${visible ? 8 : 0}px)` }, { opacity: visible ? 1 : 0, transform: `translateY(${visible ? 0 : -8}px)` }], { duration: 220, fill: "forwards", easing: "ease-out" });
     const complete = () => {
       phase = "done";
+      button.style.background = "";
       bar.style.transform = "scaleX(1)";
       bar.style.background = "var(--ok)";
       width.to(64); height.to(64); radius.to(32);
@@ -370,6 +371,7 @@
     const restart = () => {
       s.clear();
       phase = "idle";
+      button.style.background = "";
       width.to(200); height.to(52); radius.to(14);
       show(label, true);
       show(result, false);
@@ -399,6 +401,7 @@
       });
     };
     s.on(button, "click", start);
+    s.on(button, "click", () => { if (phase !== "idle" && phase !== "done") button.style.background = "#333"; });
     return { play() { if (phase === "done") restart(); s.wait(100, start); } };
   }
 
@@ -653,6 +656,7 @@
     "Scroll fill": ["Relleno al desplazar", "La forma se llena como un líquido al desplazarte."],
     "Smooth typing": ["Escritura suave", "El texto aparece con suavidad mientras escribes."],
     "Smooth scroll": ["Desplazamiento suave", "El desplazamiento se desliza hasta su destino."],
+    "Cute typing": ["Escritura tierna", "Cada letra aparece saltando con un pequeño corazón."],
     "3D parallax": ["Paralaje 3D", "Las capas se mueven a distintas velocidades para crear profundidad."],
     "Grid hover glow": ["Brillo de cuadrícula", "Los bloques se iluminan al pasar el cursor y se apagan poco a poco."]
   };
@@ -672,14 +676,14 @@
       entry("Magnetic button", "Follows the cursor with an elastic delay.", "spring k170 · c14", "Make 1 white magnetic button.\nLook: 140x56 pill, white (#EEF0F4), dark bold text \"Come closer\".\nWhen the cursor or finger is within 115 px of its center, the button is pulled about 55% of the way toward it, weaker near the edge.\nThe text moves 22% further than the button, for depth.\nMovement uses springs (stiffness 170, damping 14). When the pointer leaves, it snaps back home with a small overshoot.\nShow a faint dashed circle for the radius that turns blue (#7DA2FF) while active."),
       entry("Botão ímã", "Segue o cursor com atraso elástico.", "spring k170 · c14", "Faça 1 botão ímã branco.\nVisual: pílula de 140x56, branca (#EEF0F4), texto escuro em negrito \"Aproxime-se\".\nQuando o cursor ou dedo chega a 115 px do centro, o botão é puxado cerca de 55% do caminho até ele, mais fraco perto da borda.\nO texto anda 22% a mais que o botão, para dar profundidade.\nO movimento usa molas (rigidez 170, amortecimento 14). Quando o ponteiro sai, volta ao lugar passando um pouco do ponto.\nMostre um círculo tracejado discreto do raio, que fica azul (#7DA2FF) quando ativo.")),
     animation(tabs,
-      entry("Sliding tabs", "The leading edge arrives before the trailing one.", "dual spring k480 / k190", "Make 1 segmented tab bar with 3 options: Day, Week, Month.\nLook: dark bar (#141418), 14 px corners, gray text, a blue (#7DA2FF) pill behind the selected option with dark text.\nWhen switching, the pill stretches: the edge facing the destination moves with a stiff spring (480, damping 32) and the other edge with a soft spring (190, damping 23).\nWhile stretched it gets slightly thinner.\nThe content below slides in from the direction of travel, going from blurred to sharp."),
-      entry("Aba deslizante", "A borda dianteira chega antes da traseira.", "spring duplo k480 / k190", "Faça 1 barra de abas com 3 opções: Dia, Semana, Mês.\nVisual: barra escura (#141418), cantos de 14 px, texto cinza, uma pílula azul (#7DA2FF) atrás da opção selecionada com texto escuro.\nAo trocar, a pílula estica: a borda voltada ao destino usa uma mola rígida (480, amortecimento 32) e a outra uma mola suave (190, amortecimento 23).\nEsticada, ela fica um pouco mais fina.\nO conteúdo embaixo entra do lado do movimento, indo de desfocado a nítido.")),
+      entry("Sliding tabs", "The leading edge arrives before the trailing one.", "dual spring k480 / k190", "Make 1 segmented tab bar with 3 options: Day, Week, Month.\nLook: dark bar (#141418), 14 px corners, gray text, a white (#FFFFFF) pill behind the selected option with dark text.\nWhen switching, the pill stretches: the edge facing the destination moves with a stiff spring (480, damping 32) and the other edge with a soft spring (190, damping 23).\nWhile stretched it gets slightly thinner.\nThe content below slides in from the direction of travel, going from blurred to sharp."),
+      entry("Aba deslizante", "A borda dianteira chega antes da traseira.", "spring duplo k480 / k190", "Faça 1 barra de abas com 3 opções: Dia, Semana, Mês.\nVisual: barra escura (#141418), cantos de 14 px, texto cinza, uma pílula branco (#FFFFFF) atrás da opção selecionada com texto escuro.\nAo trocar, a pílula estica: a borda voltada ao destino usa uma mola rígida (480, amortecimento 32) e a outra uma mola suave (190, amortecimento 23).\nEsticada, ela fica um pouco mais fina.\nO conteúdo embaixo entra do lado do movimento, indo de desfocado a nítido.")),
     animation(skeleton,
       entry("Load and reveal", "The skeleton turns into content in a cascade.", "stagger 130 ms · expo out", "Make 1 profile card that loads and reveals.\nLook: dark card with a thin border and 16 px corners, holding a round avatar, a name, a role, two lines of text and 3 small tags.\nLoading: gray placeholders in the exact size and position of each item, with a soft light sweeping across.\nAfter 1.5 s: reveal one item at a time, 130 ms apart. Each placeholder fades and shrinks to 96% while the real content rises 10 px, unblurs and wipes in from the left over 700 ms.\nAdd 1 small reload button."),
       entry("Carregar e revelar", "O esqueleto vira conteúdo em cascata.", "stagger 130 ms · expo out", "Faça 1 card de perfil que carrega e revela.\nVisual: card escuro com borda fina e cantos de 16 px, com avatar redondo, nome, cargo, duas linhas de texto e 3 etiquetas pequenas.\nCarregando: blocos cinza no tamanho e posição exatos de cada item, com um brilho suave atravessando.\nApós 1,5 s: revele um item por vez, com 130 ms de intervalo. Cada bloco some e encolhe para 96% enquanto o conteúdo sobe 10 px, perde o desfoque e aparece da esquerda para a direita em 700 ms.\nAdicione 1 botão pequeno de recarregar.")),
     animation(progress,
-      entry("Button to progress", "Shrinks into a bar and ends in confirmation.", "spring k260 · three-pace upload", "Make 1 white button that turns into a progress bar.\nLook: 200x52, white (#EEF0F4), 14 px corners, dark bold text \"Publish\".\nOn click: it morphs with springs into a thin 260x10 bar.\nThe bar fills blue (#7DA2FF) over 2.4 s: fast to 62%, slow to 72%, then accelerating to 100%, with the percentage below.\nAt the end it morphs into a 64 px green (#6FE0AE) circle and draws a check mark.\nTapping the circle brings the button back."),
-      entry("Botão vira progresso", "Encolhe em barra e termina em confirmação.", "spring k260 · upload em 3 ritmos", "Faça 1 botão branco que vira barra de progresso.\nVisual: 200x52, branco (#EEF0F4), cantos de 14 px, texto escuro em negrito \"Publicar\".\nNo clique: ele se transforma com molas em uma barra fina de 260x10.\nA barra enche de azul (#7DA2FF) em 2,4 s: rápido até 62%, lento até 72% e acelerando até 100%, com a porcentagem embaixo.\nNo fim vira um círculo verde (#6FE0AE) de 64 px e desenha um check.\nTocar no círculo traz o botão de volta.")),
+      entry("Button to progress", "Shrinks into a bar and ends in confirmation.", "spring k260 · three-pace upload", "Make 1 white button that turns into a progress bar.\nLook: 200x52, white (#EEF0F4), 14 px corners, dark bold text \"Publish\".\nOn click: it morphs with springs into a thin 260x10 bar.\nThe bar fills white (#FFFFFF) over 2.4 s: fast to 62%, slow to 72%, then accelerating to 100%, with the percentage below.\nAt the end it morphs into a 64 px green (#6FE0AE) circle and draws a check mark.\nTapping the circle brings the button back."),
+      entry("Botão vira progresso", "Encolhe em barra e termina em confirmação.", "spring k260 · upload em 3 ritmos", "Faça 1 botão branco que vira barra de progresso.\nVisual: 200x52, branco (#EEF0F4), cantos de 14 px, texto escuro em negrito \"Publicar\".\nNo clique: ele se transforma com molas em uma barra fina de 260x10.\nA barra enche de branco (#FFFFFF) em 2,4 s: rápido até 62%, lento até 72% e acelerando até 100%, com a porcentagem embaixo.\nNo fim vira um círculo verde (#6FE0AE) de 64 px e desenha um check.\nTocar no círculo traz o botão de volta.")),
     animation(menu,
       entry("Menu born from button", "The surface itself grows into a menu.", "spring k300 · c23 · stagger 40 ms", "Make 1 \"Options\" button that grows into a menu.\nLook: 132x44, dark (#141418), gray border, 13 px corners, white text and a plus icon.\nOn click: the button itself expands from its top right corner into a 210x246 menu with a spring (stiffness 300, damping 23; 32 when closing). The plus rotates 135 degrees into an X.\nItems: Rename, Duplicate, Share, Archive, Delete (in pink #FF5D7D). They appear 40 ms apart, rising and scaling up from 92%.\nTapping outside closes it."),
       entry("Menu que nasce do botão", "A própria superfície cresce até virar menu.", "spring k300 · c23 · stagger 40 ms", "Faça 1 botão \"Opções\" que cresce e vira um menu.\nVisual: 132x44, escuro (#141418), borda cinza, cantos de 13 px, texto branco e um ícone de mais.\nNo clique: o próprio botão se expande a partir do canto superior direito até um menu de 210x246 com mola (rigidez 300, amortecimento 23; 32 ao fechar). O mais gira 135 graus e vira um X.\nItens: Renomear, Duplicar, Compartilhar, Arquivar, Excluir (em rosa #FF5D7D). Aparecem com 40 ms de intervalo, subindo e crescendo de 92%.\nTocar fora fecha.")),
@@ -687,8 +691,8 @@
       entry("Expanding search", "The magnifier stretches into a search field.", "spring k260 · c21", "Make 1 search button that opens into a search field.\nLook: a 52 px dark circle (#141418) with a gray border and a white magnifier icon.\nOn click: it stretches to 292 px with a spring (stiffness 260, damping 21) and a slight overshoot.\nThe magnifier moves to the left and tilts up to 22 degrees during the motion. The text field and an X button fade in after the halfway point.\nResults appear below, 50 ms apart, rising softly, with a message when nothing matches. The X reverses everything."),
       entry("Busca que abre", "A lupa estica em um campo de pesquisa.", "spring k260 · c21", "Faça 1 botão de busca que abre em um campo de pesquisa.\nVisual: círculo escuro de 52 px (#141418), borda cinza e ícone de lupa branco.\nNo clique: estica até 292 px com mola (rigidez 260, amortecimento 21), passando um pouco do ponto.\nA lupa fica à esquerda e inclina até 22 graus no movimento. O campo de texto e um botão X aparecem depois da metade.\nOs resultados surgem embaixo, com 50 ms de intervalo, subindo suavemente, com aviso quando não há nada. O X inverte tudo.")),
     animation(balloon,
-      entry("Weighted balloon", "The balloon lags, tilts and swings.", "spring k150 · pendulum k120 c7", "Make 1 slider from 0 to 100 with a heavy balloon on top.\nLook: thin dark track, blue (#7DA2FF) fill, round white knob, blue rounded balloon with a small pointer showing the value.\nThe knob follows the finger instantly. The balloon chases it with a spring (stiffness 150, damping 15).\nThe balloon speed drives a loose pendulum spring (stiffness 120, damping 7) that tilts it up to 34 degrees.\nIt stretches when moving fast, grows while dragging and keeps swinging after release."),
-      entry("Balão com peso", "O balão atrasa, inclina e balança.", "spring k150 · pêndulo k120 c7", "Faça 1 slider de 0 a 100 com um balão pesado em cima.\nVisual: trilho escuro fino, preenchimento azul (#7DA2FF), controle branco redondo, balão azul arredondado com uma pontinha mostrando o valor.\nO controle segue o dedo na hora. O balão vai atrás com mola (rigidez 150, amortecimento 15).\nA velocidade do balão alimenta uma mola de pêndulo solta (rigidez 120, amortecimento 7) que o inclina até 34 graus.\nEle estica quando rápido, cresce durante o arraste e continua balançando depois de soltar.")),
+      entry("Weighted balloon", "The balloon lags, tilts and swings.", "spring k150 · pendulum k120 c7", "Make 1 slider from 0 to 100 with a heavy balloon on top.\nLook: thin dark track, white (#FFFFFF) fill, round white knob, blue rounded balloon with a small pointer showing the value.\nThe knob follows the finger instantly. The balloon chases it with a spring (stiffness 150, damping 15).\nThe balloon speed drives a loose pendulum spring (stiffness 120, damping 7) that tilts it up to 34 degrees.\nIt stretches when moving fast, grows while dragging and keeps swinging after release."),
+      entry("Balão com peso", "O balão atrasa, inclina e balança.", "spring k150 · pêndulo k120 c7", "Faça 1 slider de 0 a 100 com um balão pesado em cima.\nVisual: trilho escuro fino, preenchimento branco (#FFFFFF), controle branco redondo, balão azul arredondado com uma pontinha mostrando o valor.\nO controle segue o dedo na hora. O balão vai atrás com mola (rigidez 150, amortecimento 15).\nA velocidade do balão alimenta uma mola de pêndulo solta (rigidez 120, amortecimento 7) que o inclina até 34 graus.\nEle estica quando rápido, cresce durante o arraste e continua balançando depois de soltar.")),
     animation(heart,
       entry("Liquid heart", "Fills with waves that slowly calm down.", "spring k38 · damped wave", "Make 1 like button shaped as a heart that fills with liquid.\nLook: large heart with only a gray outline, 170 px.\nOn click: pink liquid (#FF5D7D) rises from bottom to top with a soft spring (stiffness 38, damping 8.5), made of two overlapping waves that slosh and slowly calm down.\nThe outline turns pink and the heart pops.\nWhen full, 10 small drops burst outward and fade. Tapping again drains it."),
       entry("Coração líquido", "Enche com ondas que se acalmam.", "spring k38 · onda amortecida", "Faça 1 botão de curtir em forma de coração que enche de líquido.\nVisual: coração grande só com contorno cinza, 170 px.\nNo clique: um líquido rosa (#FF5D7D) sobe de baixo para cima com mola suave (rigidez 38, amortecimento 8.5), formado por duas ondas sobrepostas que agitam e vão se acalmando.\nO contorno fica rosa e o coração dá um pop.\nQuando enche, 10 gotinhas saltam para fora e somem. Outro toque esvazia."))
@@ -845,6 +849,40 @@
     const box = q(".fx");
     smoothWheel(box, box, () => !reduced.matches);
     return { play: () => sweep(s, 3, k => { box.scrollTop = (1 - Math.cos(k * Math.PI * 2)) / 2 * (box.scrollHeight - box.clientHeight); }) };
+  }
+
+  function cuteTyping(s) {
+    const q = make(s, `<div class="center" style="bottom:60px"><p class="cute" style="margin:0;padding:0 20px;font-size:26px;font-weight:800;text-align:center;overflow-wrap:anywhere"></p></div><input class="writer" maxlength="40" aria-label="${t("Type here", "Digite aqui", "Escribe aquí")}" placeholder="${t("Type here", "Digite aqui", "Escribe aquí")}" autocomplete="off">`, t("Write something cute", "Escreva algo fofo", "Escribe algo bonito"));
+    const output = q(".cute");
+    const input = q(".writer");
+    const colors = ["#ffb3c7", "#ffd6a5", "#fdffb6", "#caffbf", "#e0c3fc"];
+    const write = () => {
+      const letters = [...input.value];
+      while (output.children.length > letters.length) output.lastChild.remove();
+      letters.forEach((letter, i) => {
+        let char = output.children[i];
+        if (char && char.dataset.letter === letter) return;
+        if (!char) char = output.appendChild(document.createElement("span"));
+        char.dataset.letter = letter;
+        char.textContent = letter;
+        char.style.cssText = "display:inline-block;white-space:pre;position:relative";
+        if (reduced.matches) return;
+        char.animate([{ transform: "translateY(18px) scale(.2) rotate(-18deg)", opacity: 0 }, { transform: "translateY(-8px) scale(1.3) rotate(8deg)", opacity: 1, offset: .55 }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,1.4,.5,1)" });
+        const spark = char.appendChild(document.createElement("i"));
+        spark.textContent = i % 2 ? "✦" : "♥";
+        spark.style.cssText = `position:absolute;left:50%;top:0;font-size:12px;font-style:normal;pointer-events:none;color:${colors[i % colors.length]}`;
+        spark.animate([{ transform: "translate(-50%,0) scale(.4)", opacity: 1 }, { transform: `translate(${i % 2 ? 40 : -140}%,-34px) scale(1.2)`, opacity: 0 }], { duration: 650, fill: "forwards" }).finished.then(() => spark.remove(), () => {});
+      });
+    };
+    s.on(input, "input", write);
+    const play = () => {
+      s.clear();
+      input.value = "";
+      write();
+      [...t("Hi, cutie!", "Oi, fofura!", "¡Hola, bonito!")].forEach((letter, i) => s.wait(150 + i * 110, () => { input.value += letter; write(); }));
+    };
+    s.wait(600, play);
+    return { play };
   }
 
   function filling(s) {
@@ -1006,12 +1044,13 @@
 
   const extra = (factory, enTitle, ptTitle, spec, enBrief, ptBrief) => animation(factory, entry(enTitle, enBrief.split(". ")[0] + ".", spec, enBrief), entry(ptTitle, ptBrief.split(". ")[0] + ".", spec, ptBrief));
   animations.push(
-    extra(toggle, "Elastic toggle", "Interruptor elástico", "dual spring", "An on/off switch whose knob stretches toward the other side. The leading edge uses a stiff spring and the trailing edge a soft one. The track changes color when on.", "Interruptor cuja bolinha estica ao mudar. A borda da frente usa mola rígida e a de trás, mola suave. O trilho muda de cor ao ligar."),
+    extra(toggle, "Elastic toggle", "Interruptor elástico", "dual spring", "An on/off switch whose knob stretches toward the other side. The leading edge uses a stiff spring and the trailing edge a soft one. The track turns green when on.", "Interruptor cuja bolinha estica ao mudar. A borda da frente usa mola rígida e a de trás, mola suave. O trilho fica verde ao ligar."),
     extra(exploded, "Exploded view", "Vista explodida", "CSS 3D · hover", "A realistic phone that splits into its parts on hover. Screen, board, battery and back glass separate in 3D with a spring, then rejoin when the cursor leaves. Tap works on touch.", "Celular realista que se separa em peças ao passar o mouse. Tela, placa, bateria e traseira se afastam em 3D com mola e se unem quando o cursor sai. No toque, basta tocar."),
     extra(spotlight, "Spotlight cursor", "Modo lanterna", "radial mask", "A dark page lit by a circle that follows the cursor. The content only shows inside the light.", "Página escura iluminada por um círculo no cursor. O conteúdo só aparece dentro da luz."),
     extra(portrait, "Particle portrait", "Retrato de partículas", "canvas sampling", "A portrait built from thousands of small particles. The cursor scatters them and they return to place.", "Retrato formado por milhares de pequenas partículas. O cursor espalha e elas voltam ao lugar."),
     extra(filling, "Scroll fill", "Scroll que enche", "scroll linked", "A shape that fills like rising liquid as you scroll. The fill matches the scroll percentage. Example: a coffee shop page where a cup fills while you scroll.", "Forma que enche como líquido ao rolar. O nível acompanha a porcentagem da rolagem. Exemplo: site de café onde a xícara enche ao rolar."),
     extra(smoothScroll, "Smooth scroll", "Rolagem suave", "lerp · 110 ms", "Scrolling that glides to its destination. Intercept the wheel, keep a target position and move toward it every frame with time based easing of 110 ms. Keep nested scroll areas, keyboard, touch and reduced motion native.", "Rolagem que desliza até o destino. Capture a roda do mouse, guarde a posição alvo e aproxime a cada quadro com suavização de 110 ms baseada no tempo. Mantenha áreas roláveis internas, teclado, toque e movimento reduzido nativos."),
+    extra(cuteTyping, "Cute typing", "Digitação fofa", "bounce · 520 ms", "Each typed letter pops in with a bouncy overshoot and releases a tiny pastel heart or star. Letters rise 18 px, scale past 1.3 and settle in 520 ms. Respect reduced motion.", "Cada letra digitada salta com efeito elástico e solta um coraçãozinho ou estrela em tom pastel. Sobe 18 px, passa de 1,3 de escala e assenta em 520 ms. Respeite movimento reduzido."),
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
     extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
@@ -1236,7 +1275,7 @@
   const groups = [
     ["All", "Tudo", "Todo", null],
     ["Buttons", "Botões", "Botones", [elastic, hold, magnet, progress, menu, toggle, heart]],
-    ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon, typing]],
+    ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon, typing, cuteTyping]],
     ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling, smoothScroll]],
     ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow]]
   ];

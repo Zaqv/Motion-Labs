@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.15
+
+**Mudança de cores**
+
+- Interruptor elástico fica verde quando ativo.
+- Azul trocado por branco em abas, balão, scroll e progresso.
+- Novo efeito: digitação fofa.
+
 ## 1.1.14
 
 - Novo efeito: rolagem suave, usado no app e na wiki.
