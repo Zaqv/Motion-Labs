@@ -60,7 +60,9 @@ fn update_presence(update: PresenceUpdate, rpc: State<'_, RpcState>) -> Result<(
     if let Some(value) = detail { activity = activity.details(value); }
     if let Some(value) = state { activity = activity.state(value); }
     activity = activity.assets(activity::Assets::new().large_image(
-        "https://i.postimg.cc/XG9gWTKQ/mascote-neutro-padronizado.png",
+        "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-logo.png",
+    ).small_image(
+        "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-mascot.png",
     ));
     let result = client.set_activity(activity);
     if result.is_err() { *current = None; }

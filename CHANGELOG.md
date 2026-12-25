@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.28
+
+- Novas imagens no Discord.
+
 ## 1.1.27
 
 - Piso da grade ocupa toda a demo.
