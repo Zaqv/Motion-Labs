@@ -46,3 +46,11 @@ jobs:
           prerelease: false
           uploadUpdaterJson: true
           args: --target x86_64-pc-windows-msvc
+      - name: Upload fixed name installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $setup = Get-ChildItem src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Copy-Item $setup.FullName Motion-Labs-setup.exe
+          gh release upload $env:GITHUB_REF_NAME Motion-Labs-setup.exe --clobber

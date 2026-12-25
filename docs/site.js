@@ -1,5 +1,7 @@
 const status = document.getElementById('release-status');
 const download = document.getElementById('download-button');
+download.href = 'https://github.com/Zaqv/Motion-Labs/releases/latest/download/Motion-Labs-setup.exe';
+download.hidden = false;
 async function loadRelease() {
   try {
     const response = await fetch('https://api.github.com/repos/Zaqv/Motion-Labs/releases/latest', {headers:{Accept:'application/vnd.github+json'}});
@@ -9,13 +11,9 @@ async function loadRelease() {
     }
     if (!response.ok) throw new Error('GitHub unavailable');
     const release = await response.json();
-    const setup = release.assets.find(asset => /setup\.exe$/i.test(asset.name));
-    status.textContent = setup ? release.tag_name : `${release.tag_name} · installer unavailable`;
-    if (setup) { download.href = setup.browser_download_url; download.hidden = false; }
+    status.textContent = release.tag_name;
   } catch {
     status.textContent = 'Latest release';
-    download.href = 'https://github.com/Zaqv/Motion-Labs/releases/latest';
-    download.hidden = false;
   }
 }
 loadRelease();
