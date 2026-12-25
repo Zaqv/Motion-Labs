@@ -1,1 +1,11 @@
 *{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#eef0f4;font-family:system-ui,sans-serif}main{height:100vh;padding:30px 34px;display:flex;flex-direction:column;justify-content:center}.brand{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:30px;letter-spacing:-.05em}.brand img{width:58px;height:58px;object-fit:contain}.progress{height:5px;border-radius:8px;background:#25252c;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#7da2ff;border-radius:8px;transition:width .15s}.progress.checking i{width:30%;animation:scan 1.2s ease-in-out infinite}.status{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;font-weight:600}#file{margin-top:5px;color:#8b93a3;font:12px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{background:#000;color:#fff}
+.brand{justify-content:center}
+.brand img{display:none}
+.progress{height:10px;margin:28px 22px 8px;overflow:visible;background:#222}
+.progress i{position:relative;background:#fff}
+.progress i::after{content:"";position:absolute;right:-38px;top:-33px;width:76px;height:76px;background:url("../assets/mascote-feliz.png") center/contain no-repeat}
+.progress.checking i{animation:ride 1.2s ease-in-out infinite alternate}
+@keyframes ride{from{transform:translateX(0)}to{transform:translateX(233%)}}
+.progress i::after{transform:scaleX(-1)}

@@ -877,7 +877,7 @@
     ];
     const q = make(s, `<div class="fx" style="background:linear-gradient(#0b0d2a,#7a4d7e)">${layers.map(shape => `<svg class="depth" viewBox="0 0 320 278" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${shape}</svg>`).join("")}</div>`, t("Move for depth", "Mova e veja"));
     const items = [...s.board.querySelectorAll(".depth")];
-    const move = p => items.forEach((el, i) => { el.style.transform = `translate(${(p.x - 160) * -0.03 * (i + 0.3)}px,${(p.y - 139) * -0.02 * i}px) scale(1.08)`; });
+    const move = p => items.forEach((el, i) => { const x = (p.x - 160) / 160, y = (p.y - 139) / 139; el.style.transform = `perspective(500px) translate(${x * (i + 0.4) * -22}px,${y * (i + 0.4) * -10}px) rotateY(${x * 14}deg) rotateX(${y * -12}deg) scale(${1.25 + i * 0.03})`; });
     move({ x: 160, y: 139 });
     track(s, q(".fx"), move);
     return { play: () => sweep(s, 2.5, k => move({ x: 160 + Math.sin(k * 6.28) * 140, y: 139 + Math.sin(k * 12.56) * 80 })) };

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.13
+
+- Tela de atualização em inglês, português e espanhol.
+- Instalador com o mascote.
+- Mascote como barra de atualização.
+- Paralaxe 3D mais intensa.
+
 ## 1.0.12
 
 - Três efeitos por linha e visual ajustado.
