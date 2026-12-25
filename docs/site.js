@@ -13,7 +13,9 @@ async function loadRelease() {
     status.textContent = setup ? release.tag_name : `${release.tag_name} · installer unavailable`;
     if (setup) { download.href = setup.browser_download_url; download.hidden = false; }
   } catch {
-    status.textContent = 'Could not reach GitHub. Check the releases link below.';
+    status.textContent = 'Latest release';
+    download.href = 'https://github.com/Zaqv/Motion-Labs/releases/latest';
+    download.hidden = false;
   }
 }
 loadRelease();
