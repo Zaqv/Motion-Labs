@@ -68,3 +68,10 @@ section{padding:40px 0}
 .release .primary::before{content:"";position:absolute;inset:0;background:var(--white);transform:scaleX(var(--p,0));transform-origin:left;opacity:0}
 .release .primary.busy::before{opacity:1}
 .release .primary.done{width:52px;padding:0;background:var(--white);color:var(--black);pointer-events:none}
+
+.sign{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:40px;padding:72px 0 24px}
+.sign nav{display:grid;gap:18px;text-transform:uppercase;font-size:13px}
+.signature{display:grid;justify-items:center;gap:14px;color:var(--white)}
+.signature img{width:120px;filter:grayscale(1) contrast(1.2)}
+.signature strong{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em;line-height:1}
+.signature p{margin:8px 0 0;font-size:13px}

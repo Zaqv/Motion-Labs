@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.12
+
+- Três efeitos por linha e visual ajustado.
+- Idiomas apenas nas configurações.
+- Demos de Scroll, Paralaxe e Grade melhoradas.
+- Nova assinatura no rodapé da wiki.
+
 ## 1.0.11
 
 - Guia local de releases ignorado pelo Git.

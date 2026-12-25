@@ -330,3 +330,11 @@ body,.wrap,.side,.stage{background:#000}
 .settings-note summary{cursor:pointer;width:max-content}
 .settings-note p{line-height:1.5}
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+.wrap{max-width:1440px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border-radius:22px;background:linear-gradient(#101010,#070707);transition:border-color .25s,transform .35s var(--out)}
+.card:hover{border-color:#fff;transform:translateY(-4px)}
+.stage{border-radius:16px}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}

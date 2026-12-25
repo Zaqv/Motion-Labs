@@ -812,6 +812,11 @@
     };
     update();
     s.on(box, "scroll", update);
+    s.on(s.board.closest(".stage") || s.board, "wheel", e => {
+      const before = box.scrollTop;
+      box.scrollTop += e.deltaY;
+      if (box.scrollTop !== before) e.preventDefault();
+    });
     return { play: () => sweep(s, 2.5, k => { box.scrollTop = k * (box.scrollHeight - box.clientHeight); }) };
   }
 
@@ -864,16 +869,22 @@
   }
 
   function parallax(s) {
-    const items = [["40px", "30px", "90px", "#243b6b"], ["150px", "60px", "130px", "#1f6f5c"], ["70px", "130px", "80px", "#7da2ff"], ["210px", "150px", "46px", "#ffd166"]];
-    const q = make(s, `<div class="fx">${items.map(([x, y, size, c]) => `<i class="depth" style="position:absolute;left:${x};top:${y};width:${size};height:${size};border-radius:50%;background:${c}"></i>`).join("")}</div>`, t("Move for depth", "Mova e veja"));
-    const layers = [...s.board.querySelectorAll(".depth")];
-    const move = p => layers.forEach((el, i) => { el.style.transform = `translate(${(p.x - 160) * (i + 1) * -0.08}px,${(p.y - 139) * (i + 1) * -0.08}px)`; });
+    const layers = [
+      '<circle cx="232" cy="72" r="34" fill="#fff4d6"/><g fill="#fff"><circle cx="40" cy="40" r="1.5"/><circle cx="96" cy="78" r="1"/><circle cx="150" cy="34" r="1.5"/><circle cx="292" cy="130" r="1"/></g>',
+      '<path fill="#4b4f8f" d="M-40 210L50 120L120 185L200 105L290 190L360 140V320H-40Z"/>',
+      '<path fill="#2b2d5c" d="M-40 230L30 180L100 225L180 160L260 232L320 190L360 215V320H-40Z"/>',
+      '<path fill="#12122b" d="M-40 255Q70 210 160 250T360 240V320H-40Z"/><path fill="#12122b" d="M48 250l14-42 14 42zM250 252l18-54 18 54z"/>'
+    ];
+    const q = make(s, `<div class="fx" style="background:linear-gradient(#0b0d2a,#7a4d7e)">${layers.map(shape => `<svg class="depth" viewBox="0 0 320 278" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${shape}</svg>`).join("")}</div>`, t("Move for depth", "Mova e veja"));
+    const items = [...s.board.querySelectorAll(".depth")];
+    const move = p => items.forEach((el, i) => { el.style.transform = `translate(${(p.x - 160) * -0.03 * (i + 0.3)}px,${(p.y - 139) * -0.02 * i}px) scale(1.08)`; });
+    move({ x: 160, y: 139 });
     track(s, q(".fx"), move);
     return { play: () => sweep(s, 2.5, k => move({ x: 160 + Math.sin(k * 6.28) * 140, y: 139 + Math.sin(k * 12.56) * 80 })) };
   }
 
   function gridHoverGlow(s) {
-    const q = make(s, '<canvas class="grid-glow" aria-label="Grid hover glow"></canvas>', t("Move across the grid", "Mova sobre a grade", "Muévete sobre la cuadrícula"));
+    const q = make(s, '<canvas class="grid-glow" style="transform:perspective(600px) rotateX(48deg) rotateZ(28deg) scale(.95)" aria-label="Grid hover glow"></canvas>', t("Move across the grid", "Mova sobre a grade", "Muévete sobre la cuadrícula"));
     const canvas = q("canvas");
     const ctx = canvas.getContext("2d");
     const width = 320, height = 278, size = 34, fade = 0.93;
@@ -935,7 +946,7 @@
       last = null;
       if (reduced.matches) { cells.fill(0); draw(); }
     };
-    ["pointermove", "pointerdown"].forEach(type => s.on(canvas, type, e => move(s.point(canvas, e)), { passive: true }));
+    ["pointermove", "pointerdown"].forEach(type => s.on(canvas, type, e => move({ x: e.offsetX * width / canvas.offsetWidth, y: e.offsetY * height / canvas.offsetHeight }), { passive: true }));
     ["pointerleave", "pointercancel"].forEach(type => s.on(canvas, type, leave));
     draw();
     return { play() {
@@ -1353,26 +1364,8 @@
 
   const header = createScope(document.body);
 
-  const langBox = byId("lang");
-  const langPill = langBox.querySelector("i");
-  const langButtons = [...langBox.querySelectorAll("button")];
-  const langOffsets = { en: 2, pt: 54, es: 106 };
-  let pillLeft = langOffsets[lang];
-  let pillRight = pillLeft + 52;
-  const drawPill = () => {
-    langPill.style.width = `${Math.max(20, pillRight - pillLeft)}px`;
-    langPill.style.transform = `translateX(${pillLeft}px)`;
-  };
-  const leftEdge = header.spring(pillLeft, 320, 28, v => { pillLeft = v; drawPill(); }, .05);
-  const rightEdge = header.spring(pillRight, 320, 28, v => { pillRight = v; drawPill(); }, .05);
-
   const applyLanguage = () => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en";
-    langBox.setAttribute("aria-label", t("Language", "Idioma", "Idioma"));
-    langButtons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === lang));
-    const offset = langOffsets[lang];
-    leftEdge.to(offset);
-    rightEdge.to(offset + 52);
     cards.forEach(state => { state.reset(); writeCard(state); });
     const count = animations.length;
     byId("tagline").textContent = t(`${count} HTML animations AI rarely gets right without a very detailed prompt.`, `${count} animações HTML que a IA raramente acerta sem um prompt bem detalhado.`, `${count} animaciones HTML que la IA rara vez logra sin un prompt muy detallado.`);
@@ -1608,12 +1601,6 @@
     if (intro.open) showIntro();
     if (step >= 0) showStep(step);
   };
-  langButtons.forEach(button => button.addEventListener("click", () => {
-    preferredLanguage = button.dataset.lang;
-    saveSetting("language", preferredLanguage);
-    changeLanguage(preferredLanguage);
-    updateSettingsLabels();
-  }));
   const settings = byId("settings");
   byId("settings-open").addEventListener("click", () => { updateSettingsLabels(); settings.showModal(); });
   byId("settings-close").addEventListener("click", () => settings.close());
