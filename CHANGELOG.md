@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.19
+
+- Demo da rolagem suave redesenhada.
+
 ## 1.1.18
 
 - O app exige internet para abrir.

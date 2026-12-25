@@ -844,11 +844,26 @@
   }
 
   function smoothScroll(s) {
-    const rows = Array.from({ length: 14 }, (_, i) => `<div style="margin:10px 24px;padding:14px 18px;border:1px solid var(--line-strong);border-radius:12px;font-weight:600">${String(i + 1).padStart(2, "0")}</div>`).join("");
-    const q = make(s, `<div class="fx" style="overflow:auto;scrollbar-width:none;padding-bottom:30px" tabindex="0">${rows}</div>`, t("Scroll the list", "Role a lista", "Desplaza la lista"));
-    const box = q(".fx");
+    const names = [t("Aurora", "Aurora", "Aurora"), t("Tide", "Maré", "Marea"), t("Ember", "Brasa", "Brasa"), t("Cloud", "Nuvem", "Nube"), t("Orbit", "Órbita", "Órbita"), t("Forest", "Bosque", "Bosque")];
+    const rows = Array.from({ length: 18 }, (_, i) => `<article style="display:flex;align-items:center;gap:14px;height:64px;margin:0 20px 10px;padding:0 14px;border:1px solid #262626;border-radius:16px;background:#101010;transform-origin:center"><span style="flex:none;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,hsl(${i * 47} 70% 72%),hsl(${i * 47 + 60} 70% 52%))"></span><span style="display:grid;gap:7px;flex:1"><b style="font-size:13px">${names[i % names.length]}</b><span style="height:6px;width:${40 + (i * 29) % 50}%;border-radius:9px;background:#2a2a2a"></span></span><span style="color:#666;font-size:18px">›</span></article>`).join("");
+    const q = make(s, `<div class="fx" style="overflow:hidden"><div class="glide" style="position:absolute;inset:0 0 34px;overflow:auto;scrollbar-width:none;padding:20px 0;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)" tabindex="0">${rows}</div><i class="meter" style="position:absolute;right:7px;top:20px;width:3px;height:48px;border-radius:9px;background:#fff"></i></div>`, t("Scroll the list", "Role a lista", "Desplaza la lista"));
+    const box = q(".glide");
+    const meter = q(".meter");
+    const items = [...box.children];
+    const paint = () => {
+      const middle = box.scrollTop + box.clientHeight / 2;
+      items.forEach(item => {
+        const distance = Math.min(1, Math.abs(item.offsetTop + item.offsetHeight / 2 - middle) / (box.clientHeight / 2));
+        item.style.scale = reduced.matches ? "1" : `${1 - distance * distance * .14}`;
+        item.style.opacity = `${1 - distance * distance * .55}`;
+      });
+      const range = box.scrollHeight - box.clientHeight;
+      meter.style.translate = `0 ${range > 0 ? box.scrollTop / range * (box.clientHeight - 88) : 0}px`;
+    };
+    s.on(box, "scroll", paint);
     smoothWheel(box, box, () => !reduced.matches);
-    return { play: () => sweep(s, 3, k => { box.scrollTop = (1 - Math.cos(k * Math.PI * 2)) / 2 * (box.scrollHeight - box.clientHeight); }) };
+    s.wait(50, paint);
+    return { play: () => sweep(s, 4, k => { box.scrollTop = (1 - Math.cos(k * Math.PI * 2)) / 2 * (box.scrollHeight - box.clientHeight); }) };
   }
 
   function cuteTyping(s) {
