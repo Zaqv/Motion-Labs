@@ -65,7 +65,7 @@ download.addEventListener('click', event => {
     download.style.setProperty('--p', amount);
     if (time < 1) return requestAnimationFrame(step);
     download.classList.replace('busy', 'done');
-    download.textContent = '✓';
+    download.innerHTML = '<svg class="check" viewBox="0 0 24 24" aria-label="Done"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     location.assign(url);
     setTimeout(() => {
       download.classList.remove('done');

@@ -75,3 +75,6 @@ section{padding:40px 0}
 .signature img{width:120px;filter:grayscale(1) contrast(1.2)}
 .signature strong{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em;line-height:1}
 .signature p{margin:8px 0 0;font-size:13px}
+.check{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;animation:draw .5s .1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.release .primary{align-items:center}
