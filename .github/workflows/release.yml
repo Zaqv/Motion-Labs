@@ -54,3 +54,15 @@ jobs:
           $setup = Get-ChildItem src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe | Select-Object -First 1
           Copy-Item $setup.FullName Motion-Labs-setup.exe
           gh release upload $env:GITHUB_REF_NAME Motion-Labs-setup.exe --clobber
+      - name: Point updater to direct download
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release download $tag -p latest.json --clobber
+          $name = "Motion.Labs_$($tag.TrimStart('v'))_x64-setup.exe"
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/$name"
+          $json = (Get-Content latest.json -Raw) -replace '"url":\s*"[^"]+"', "`"url`": `"$url`""
+          Set-Content latest.json $json -NoNewline
+          gh release upload $tag latest.json --clobber
