@@ -110,3 +110,20 @@ function smoothWheel(listener, box, enabled) {
   }, { passive: false });
 }
 smoothWheel(window, document.scrollingElement, () => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+const sections = links.map(link => document.querySelector(link.hash));
+let spyFrame = 0;
+function followScroll() {
+  spyFrame = 0;
+  const page = document.scrollingElement;
+  const atEnd = page.scrollTop + innerHeight >= page.scrollHeight - 4;
+  let index = sections.length - 1;
+  if (!atEnd) while (index > 0 && sections[index].getBoundingClientRect().top > innerHeight * .4) index--;
+  const active = links[index];
+  if (active.classList.contains('active')) return;
+  links.forEach(link => { link.classList.toggle('active', link === active); link.removeAttribute('aria-current'); });
+  active.setAttribute('aria-current', 'location');
+  movePill();
+}
+addEventListener('scroll', () => { spyFrame ||= requestAnimationFrame(followScroll); }, { passive: true });
+followScroll();
