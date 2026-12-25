@@ -1041,11 +1041,11 @@
       const c = Math.floor(x / size), r = Math.floor(y / size);
       if (c < 0 || r < 0 || c >= cols || r >= rows) return;
       cells[r * cols + c] = 1;
-      for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const cc = c + dc, rr = r + dr;
-        if (cc >= 0 && rr >= 0 && cc < cols && rr < rows) {
+      for (let dr = -3; dr <= 3; dr++) for (let dc = -3; dc <= 3; dc++) {
+        const cc = c + dc, rr = r + dr, distance = Math.hypot(dc, dr);
+        if (distance <= 3 && cc >= 0 && rr >= 0 && cc < cols && rr < rows) {
           const k = rr * cols + cc;
-          cells[k] = Math.max(cells[k], 0.35);
+          cells[k] = Math.max(cells[k], 1 - distance * .27);
         }
       }
     };

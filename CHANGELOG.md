@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.26
+
+- Brilho de grade acende uma área maior.
+
 ## 1.1.25
 
 - Visual anterior republicado.
