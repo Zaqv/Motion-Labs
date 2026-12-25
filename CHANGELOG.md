@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.24
+
+- Visual anterior restaurado.
+- Efeito de texto revelado removido.
+
 ## 1.1.23
 
 - Novos efeitos: texto revelado pelo cursor e inclinação 3D.

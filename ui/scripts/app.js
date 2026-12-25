@@ -662,7 +662,6 @@
     "Smooth typing": ["Escritura suave", "El texto aparece con suavidad mientras escribes."],
     "Smooth scroll": ["Desplazamiento suave", "El desplazamiento se desliza hasta su destino."],
     "Cute typing": ["Escritura tierna", "Cada letra aparece saltando con un pequeño corazón."],
-    "Cursor text reveal": ["Texto revelado por el cursor", "Un círculo descubre el texto."],
     "3D tilt": ["Inclinación 3D", "La tarjeta se inclina siguiendo el cursor."],
     "3D parallax": ["Paralaje 3D", "Las capas se mueven a distintas velocidades para crear profundidad."],
     "Grid hover glow": ["Brillo de cuadrícula", "Los bloques se iluminan al pasar el cursor y se apagan poco a poco."]
@@ -908,17 +907,6 @@
   }
 
 
-  function textReveal(s) {
-    const words = t("Move to discover the hidden message", "Mova para descobrir a mensagem escondida", "Mueve para descubrir el mensaje oculto");
-    const layer = style => `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:27px;font-weight:800;line-height:1.25;${style}">${words}</div>`;
-    const q = make(s, `<div class="fx">${layer("color:#2c2c2c")}<div class="reveal" style="position:absolute;inset:0;background:#fff;color:#000">${layer("")}</div></div>`, "");
-    const reveal = q(".reveal");
-    const move = p => { reveal.style.clipPath = `circle(64px at ${p.x}px ${p.y}px)`; };
-    move({ x: 160, y: 139 });
-    track(s, q(".fx"), move);
-    return { play: () => sweep(s, 3, k => move({ x: 160 + Math.sin(k * 6.28) * 100, y: 139 + Math.sin(k * 12.56) * 40 })) };
-  }
-
   function tilt(s) {
     const q = make(s, `<div class="fx"><div class="tilt" style="position:absolute;left:70px;top:44px;width:180px;height:190px;border-radius:22px;border:1px solid #444;background:linear-gradient(145deg,#222,#080808);transform-style:preserve-3d;transition:transform .12s ease-out"><b style="position:absolute;left:20px;bottom:22px;font-size:22px;transform:translateZ(48px)">${t("Tilt me", "Incline-me", "Inclíname")}</b><i style="position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;background:#fff;transform:translateZ(70px)"></i></div></div>`, t("Move over the card", "Passe sobre o cartão", "Pasa sobre la tarjeta"));
     const card = q(".tilt");
@@ -1097,7 +1085,6 @@
     extra(filling, "Scroll fill", "Scroll que enche", "scroll linked", "A shape that fills like rising liquid as you scroll. The fill matches the scroll percentage. Example: a coffee shop page where a cup fills while you scroll.", "Forma que enche como líquido ao rolar. O nível acompanha a porcentagem da rolagem. Exemplo: site de café onde a xícara enche ao rolar."),
     extra(smoothScroll, "Smooth scroll", "Rolagem suave", "lerp · 110 ms", "Scrolling that glides to its destination. Intercept the wheel, keep a target position and move toward it every frame with time based easing of 110 ms. Keep nested scroll areas, keyboard, touch and reduced motion native.", "Rolagem que desliza até o destino. Capture a roda do mouse, guarde a posição alvo e aproxime a cada quadro com suavização de 110 ms baseada no tempo. Mantenha áreas roláveis internas, teclado, toque e movimento reduzido nativos."),
     extra(cuteTyping, "Cute typing", "Digitação fofa", "bounce · 520 ms", "Each typed letter pops in with a bouncy overshoot and releases a tiny pastel heart or star. Letters rise 18 px, scale past 1.3 and settle in 520 ms. Respect reduced motion.", "Cada letra digitada salta com efeito elástico e solta um coraçãozinho ou estrela em tom pastel. Sobe 18 px, passa de 1,3 de escala e assenta em 520 ms. Respeite movimento reduzido."),
-    extra(textReveal, "Cursor text reveal", "Texto revelado pelo cursor", "clip-path · 64 px", "The cursor reveals the text with a circular clip-path. Stack a highlighted copy over a dim copy and move the circle with the pointer. Support touch.", "O cursor revela o texto com um clip-path circular. Sobreponha uma cópia destacada a uma cópia apagada e mova o círculo com o ponteiro. Suporte toque."),
     extra(tilt, "3D tilt", "Inclinação 3D", "perspective 600 · 24°", "The card tilts in 3D following the pointer, with inner elements raised using translateZ. Return smoothly and respect reduced motion.", "O cartão inclina em 3D seguindo o ponteiro, com elementos internos elevados por translateZ. Retorne suave e respeite movimento reduzido."),
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
@@ -1340,7 +1327,7 @@
     ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon]],
     ["Typing", "Digitação", "Escritura", [typing, cuteTyping]],
     ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling, smoothScroll]],
-    ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow, textReveal, tilt]]
+    ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow, tilt]]
   ];
   let group = 0;
   const find = byId("find");
