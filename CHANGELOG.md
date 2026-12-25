@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.23
+
+- Novos efeitos: texto revelado pelo cursor e inclinação 3D.
+- Novo estilo visual.
+
 ## 1.1.22
 
 - Modo de desenvolvimento removido.
