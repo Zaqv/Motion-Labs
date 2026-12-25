@@ -385,3 +385,7 @@ body,.wrap,.side,.stage{background:#000}
 .compare-load b{height:36px;border-radius:10px;background:#d8d8d8}
 .compare-load.waiting b{background:linear-gradient(100deg,#171717 40%,#2c2c2c 50%,#171717 60%) 0 0/300% 100%;animation:shine 1.1s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.wrap{max-width:none;width:100%}
+@media(min-width:1900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:2500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:3200px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.30
+
+- Catálogo aproveita monitores grandes.
+
 ## 1.1.29
 
 - Comparações no interruptor e no carregamento.
