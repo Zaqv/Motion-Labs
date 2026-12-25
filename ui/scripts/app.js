@@ -1001,10 +1001,10 @@
   }
 
   function gridHoverGlow(s) {
-    const q = make(s, '<canvas class="grid-glow" style="transform:perspective(600px) rotateX(48deg) rotateZ(28deg) scale(.95)" aria-label="Grid hover glow"></canvas>', t("Move across the grid", "Mova sobre a grade", "Muévete sobre la cuadrícula"));
+    const q = make(s, '<canvas class="grid-glow" style="position:absolute;left:-100%;top:-100%;width:300%;height:300%;transform:perspective(900px) rotateX(48deg) rotateZ(28deg)" aria-label="Grid hover glow"></canvas>', t("Move across the grid", "Mova sobre a grade", "Muévete sobre la cuadrícula"));
     const canvas = q("canvas");
     const ctx = canvas.getContext("2d");
-    const width = 320, height = 278, size = 34, fade = 0.93;
+    const width = 960, height = 834, size = 34, fade = 0.93;
     const glow = [255, 255, 255];
     const cols = Math.ceil(width / size), rows = Math.ceil(height / size);
     const cells = new Float32Array(cols * rows);
@@ -1041,11 +1041,11 @@
       const c = Math.floor(x / size), r = Math.floor(y / size);
       if (c < 0 || r < 0 || c >= cols || r >= rows) return;
       cells[r * cols + c] = 1;
-      for (let dr = -3; dr <= 3; dr++) for (let dc = -3; dc <= 3; dc++) {
-        const cc = c + dc, rr = r + dr, distance = Math.hypot(dc, dr);
-        if (distance <= 3 && cc >= 0 && rr >= 0 && cc < cols && rr < rows) {
+      for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const cc = c + dc, rr = r + dr;
+        if (cc >= 0 && rr >= 0 && cc < cols && rr < rows) {
           const k = rr * cols + cc;
-          cells[k] = Math.max(cells[k], 1 - distance * .27);
+          cells[k] = Math.max(cells[k], 0.35);
         }
       }
     };
@@ -1070,7 +1070,7 @@
       last = null;
       if (reduced.matches) { move({ x: width / 2, y: height / 2 }); return; }
       sweep(s, 2, k => {
-        move({ x: width / 2 + Math.sin(k * Math.PI * 4) * 140, y: 22 + k * (height - 44) });
+        move({ x: width / 2 + Math.sin(k * Math.PI * 4) * 140, y: height / 2 - 130 + k * 260 });
         if (k === 1) last = null;
       });
     } };

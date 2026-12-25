@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.27
+
+- Piso da grade ocupa toda a demo.
+- Área acesa voltou ao tamanho anterior.
+
 ## 1.1.26
 
 - Brilho de grade acende uma área maior.
