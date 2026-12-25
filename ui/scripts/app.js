@@ -1085,7 +1085,7 @@
   animations.forEach(item => {
     item["pt-pt"] = entry(european(item.pt.title), european(item.pt.desc), item.pt.spec, item.pt.brief);
     Object.entries(window.MOTION_LOCALES).forEach(([code, locale]) => {
-      item[code] = entry(locale.titles[item.en.title] ?? item.en.title, item.en.desc, item.en.spec, item.en.brief);
+      item[code] = entry(locale.titles[item.en.title] ?? item.en.title, locale.descs[item.en.title] ?? item.en.desc, item.en.spec, item.en.brief);
     });
   });
   const promptFor = item => (lang.startsWith("pt") ? [
@@ -1818,8 +1818,7 @@
         detail = t("Café", "Café", "Café");
         state = t("Viewing website", "Vendo em site", "Viendo el sitio");
       }
-      const devName = { pt: "Modo de Desenvolvedor", es: "Modo Desarrollador", ru: "Режим разработчика", ja: "開発者モード", zh: "开发者模式", ko: "개발자 모드", de: "Entwicklermodus", th: "โหมดนักพัฒนา" }[lang.slice(0, 2)] || "Developer Mode";
-      const payload = { language: lang, detail: location.hostname === "dev.localhost" ? `Motion Labs [${devName}]` : detail, state };
+      const payload = { language: lang, detail, state };
       const encoded = JSON.stringify(payload);
       if (encoded === lastPresence) return;
       lastPresence = encoded;

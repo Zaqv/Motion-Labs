@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.22
+
+- Modo de desenvolvimento removido.
+
+## 1.1.21
+
+- Demos e cards traduzidos nos novos idiomas.
+
 ## 1.1.20
 
 - Ajustes internos para desenvolvimento.
