@@ -7,7 +7,7 @@
     try { localStorage.setItem("motion-labs-" + key, value); } catch {}
   };
   let presenceEnabled = readSetting("presence", "on") === "on";
-  let motionReduced = readSetting("reduced-motion", "off") === "on";
+  const motionReduced = false;
   let preferredLanguage = readSetting("language", "auto");
   const reduced = { get matches() { return systemReduced.matches || motionReduced; } };
   const applyMotionSetting = () => document.documentElement.classList.toggle("reduce-motion", motionReduced);
@@ -16,13 +16,17 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   let uid = 0;
   const PROFILE_URL = "";
+  const languages = ["en", "pt", "pt-pt", "es", "ru", "ja", "zh", "ko", "de", "th"];
   const detectLanguage = () => {
     const primary = navigator.languages?.[0] || navigator.language || "";
+    if (/^pt[-_]PT/i.test(primary)) return "pt-pt";
     if (/^pt(?:[-_]|$)/i.test(primary)) return "pt";
+    const code = primary.slice(0, 2).toLowerCase();
+    if (window.MOTION_LOCALES[code]) return code;
     if (/^es(?:[-_]|$)/i.test(primary)) return "es";
     return "en";
   };
-  let lang = ["en", "pt", "es"].includes(preferredLanguage) ? preferredLanguage : detectLanguage();
+  let lang = languages.includes(preferredLanguage) ? preferredLanguage : detectLanguage();
   const spanishText = {
     "Press me":"Púlsame", "0 clicks":"0 clics", "1 click":"1 clic", "clicks":"clics",
     "Hold to delete":"Mantén para eliminar", "Release early to cancel":"Suelta antes para cancelar", "Deleted":"Eliminado", "Tap to start over":"Toca para empezar de nuevo",
@@ -35,7 +39,8 @@
     "Guide":"Guía", "Reset all":"Reiniciar todo", "Previous":"Anterior", "Next":"Siguiente", "Replay":"Repetir", "Close":"Cerrar", "Open Zaqv43's profile":"Abrir el perfil de Zaqv43", "Profile link coming soon.":"El enlace al perfil estará disponible pronto.",
     "All":"Todo", "Buttons":"Botones", "Interface":"Interfaz", "Cursor":"Cursor", "Scroll & 3D":"Desplazamiento y 3D", "Grid":"Cuadrícula", "List":"Lista"
   };
-  const t = (en, pt, es) => lang === "pt" ? pt : lang === "es" ? (es ?? spanishText[en] ?? en) : en;
+  const european = text => text.replace(/Aperte/g, "Carregue").replace(/Mova/g, "Mexa").replace(/tela/g, "ecrã").replace(/arquivo/g, "ficheiro").replace(/Configurações/g, "Definições");
+  const t = (en, pt, es) => window.MOTION_LOCALES[lang] ? window.MOTION_LOCALES[lang].ui[en] ?? en : lang === "pt-pt" ? european(pt) : lang === "pt" ? pt : lang === "es" ? (es ?? spanishText[en] ?? en) : en;
 
   function createScope(board) {
     const controller = new AbortController();
@@ -900,6 +905,7 @@
     return { play };
   }
 
+
   function filling(s) {
     const q = make(s, '<div class="fx" style="overflow:auto;touch-action:pan-y;scrollbar-width:none" tabindex="0"><div style="height:800px"></div></div><div style="position:absolute;left:100px;top:30px;width:120px;height:200px;border:3px solid var(--line-strong);border-radius:0 0 30px 30px;overflow:hidden;pointer-events:none"><i class="water" style="position:absolute;inset:0;background:var(--accent);transform-origin:bottom"></i><b style="position:absolute;inset:0;display:grid;place-items:center">0%</b></div>', t("Scroll here", "Role aqui"));
     const box = q(".fx");
@@ -1076,7 +1082,13 @@
   const gridGlowEntry = animations.find(item => item.factory === gridHoverGlow);
   gridGlowEntry.es.brief = "Una cuadrícula canvas ilumina los bloques bajo el puntero y se apaga poco a poco. Usa celdas de 34 px, sin cuadrícula de fondo visible, solo el rastro en el color de acento. Ilumina la celda y sus cuatro vecinas, interpola el movimiento cada 17 px y aplica un desvanecimiento de 0,93 por fotograma a 60 Hz, ajustado al tiempo. Coloca el canvas fijo detrás del contenido. Ajusta el tamaño a la ventana y a devicePixelRatio hasta 2. Admite eventos de puntero y movimiento reducido.";
 
-  const promptFor = item => (lang === "pt" ? [
+  animations.forEach(item => {
+    item["pt-pt"] = entry(european(item.pt.title), european(item.pt.desc), item.pt.spec, item.pt.brief);
+    Object.entries(window.MOTION_LOCALES).forEach(([code, locale]) => {
+      item[code] = entry(locale.titles[item.en.title] ?? item.en.title, item.en.desc, item.en.spec, item.en.brief);
+    });
+  });
+  const promptFor = item => (lang.startsWith("pt") ? [
     "Adicione o efeito abaixo ao MEU projeto. Não recrie o exemplo nem faça uma página de demonstração.",
     `EFEITO: ${item.pt.title}`,
     item.pt.brief,
@@ -1298,7 +1310,8 @@
   const groups = [
     ["All", "Tudo", "Todo", null],
     ["Buttons", "Botões", "Botones", [elastic, hold, magnet, progress, menu, toggle, heart]],
-    ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon, typing, cuteTyping]],
+    ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon]],
+    ["Typing", "Digitação", "Escritura", [typing, cuteTyping]],
     ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling, smoothScroll]],
     ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow]]
   ];
@@ -1474,7 +1487,7 @@
   const header = createScope(document.body);
 
   const applyLanguage = () => {
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en";
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang === "pt-pt" ? "pt-PT" : lang;
     cards.forEach(state => { state.reset(); writeCard(state); });
     const count = animations.length;
     byId("tagline").textContent = t(`${count} HTML animations AI rarely gets right without a very detailed prompt.`, `${count} animações HTML que a IA raramente acerta sem um prompt bem detalhado.`, `${count} animaciones HTML que la IA rara vez logra sin un prompt muy detallado.`);
@@ -1502,14 +1515,11 @@
     byId("settings-title").textContent = settingsName;
     byId("settings-close").textContent = t("Close", "Fechar", "Cerrar");
     byId("presence-label").textContent = "Discord Rich Presence";
-    byId("motion-label").textContent = t("Reduce animations", "Reduzir animações", "Reducir animaciones");
     byId("language-label").textContent = t("Language", "Idioma", "Idioma");
     byId("presence-hint").textContent = t("Show your activity on Discord", "Mostra sua atividade no Discord", "Muestra tu actividad en Discord");
-    byId("motion-hint").textContent = t("Less movement on screen", "Menos movimento na tela", "Menos movimiento en pantalla");
     byId("language-hint").textContent = t("Text shown in the app", "Textos exibidos no app", "Textos de la aplicación");
     byId("language-setting").options[0].textContent = t("Automatic", "Automático", "Automático");
     byId("presence-setting").checked = presenceEnabled;
-    byId("motion-setting").checked = motionReduced;
     byId("language-setting").value = preferredLanguage;
     byId("settings-joke").textContent = t(
       "These settings only exist because of Rich Presence. Settings in an app that mostly shows demos are practically useless '-'.",
@@ -1702,7 +1712,7 @@
     if (!intro.open) intro.showModal();
   };
   const changeLanguage = nextLanguage => {
-    if (!["en", "pt", "es"].includes(nextLanguage) || nextLanguage === lang) return;
+    if (!languages.includes(nextLanguage) || nextLanguage === lang) return;
     lang = nextLanguage;
     applyLanguage();
     writeSiteButton();
@@ -1719,11 +1729,6 @@
     lastPresence = "";
     await applyPresenceSetting();
     if (presenceEnabled) syncDiscordPresence();
-  });
-  byId("motion-setting").addEventListener("change", event => {
-    motionReduced = event.target.checked;
-    saveSetting("reduced-motion", motionReduced ? "on" : "off");
-    applyMotionSetting();
   });
   byId("language-setting").addEventListener("change", event => {
     preferredLanguage = event.target.value;
@@ -1813,7 +1818,8 @@
         detail = t("Café", "Café", "Café");
         state = t("Viewing website", "Vendo em site", "Viendo el sitio");
       }
-      const payload = { language: lang, detail, state };
+      const devName = { pt: "Modo de Desenvolvedor", es: "Modo Desarrollador", ru: "Режим разработчика", ja: "開発者モード", zh: "开发者模式", ko: "개발자 모드", de: "Entwicklermodus", th: "โหมดนักพัฒนา" }[lang.slice(0, 2)] || "Developer Mode";
+      const payload = { language: lang, detail: location.hostname === "dev.localhost" ? `Motion Labs [${devName}]` : detail, state };
       const encoded = JSON.stringify(payload);
       if (encoded === lastPresence) return;
       lastPresence = encoded;

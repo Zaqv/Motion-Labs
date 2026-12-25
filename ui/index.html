@@ -42,8 +42,7 @@
   <div class="dialog-head"><h2 id="settings-title"></h2><button type="button" class="ghost" id="settings-close"></button></div>
   <div class="setting-list">
     <label class="setting-row"><span class="setting-text"><span id="presence-label"></span><small id="presence-hint"></small></span><input type="checkbox" role="switch" id="presence-setting"></label>
-    <label class="setting-row"><span class="setting-text"><span id="motion-label"></span><small id="motion-hint"></small></span><input type="checkbox" role="switch" id="motion-setting"></label>
-    <label class="setting-row"><span class="setting-text"><span id="language-label"></span><small id="language-hint"></small></span><select id="language-setting"><option value="auto">Auto</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label>
+    <label class="setting-row"><span class="setting-text"><span id="language-label"></span><small id="language-hint"></small></span><select id="language-setting"><option value="auto">Auto</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="pt-pt">Português (Portugal)</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="th">ไทย</option></select></label>
   </div>
   <details class="settings-note"><summary>···</summary><p id="settings-joke"></p></details>
 </dialog>
@@ -74,5 +73,8 @@
   </div>
 </dialog>
 
+<script src="scripts/locales.js" defer></script>
+<script src="scripts/suggest.js" defer></script>
+<script src="scripts/dev.js" defer></script>
 <script src="scripts/compare.js" defer></script>
 <script src="scripts/app.js" defer></script>

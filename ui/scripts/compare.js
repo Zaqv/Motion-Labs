@@ -10,7 +10,7 @@ window.openComparison = (kind, t) => {
   const loop = step => { const tick = () => { step(); frame = requestAnimationFrame(tick); }; tick(); };
 
   if (kind === "scroll") {
-    const rows = Array.from({ length: 30 }, (_, i) => `<p>${String(i + 1).padStart(2, "0")}</p>`).join("");
+    const rows = Array.from({ length: 30 }, (_, i) => `<p><b style="background:linear-gradient(135deg,hsl(${i * 47} 70% 72%),hsl(${i * 47 + 60} 70% 52%))"></b><span></span></p>`).join("");
     hard.innerHTML = soft.innerHTML = `<div class="compare-list">${rows}</div>`;
     const a = hard.firstChild, b = soft.firstChild;
     let target = 0;

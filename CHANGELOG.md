@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.20
+
+- Ajustes internos para desenvolvimento.
+- Busca com autocompletar fantasma: Tab aceita.
+- Nova categoria Digitação.
+- Russo, japonês, chinês, coreano, alemão, tailandês e português de Portugal.
+- Comparação da rolagem atualizada.
+- Opção de reduzir animações removida.
+
 ## 1.1.19
 
 - Demo da rolagem suave redesenhada.
