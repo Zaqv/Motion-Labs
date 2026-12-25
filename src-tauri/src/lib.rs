@@ -26,6 +26,7 @@ fn set_presence_enabled(enabled: bool, rpc: State<'_, RpcState>) -> Result<(), S
 struct PresenceUpdate {
     detail: Option<String>,
     state: Option<String>,
+    idle: Option<bool>,
 }
 
 #[tauri::command]
@@ -62,7 +63,11 @@ fn update_presence(update: PresenceUpdate, rpc: State<'_, RpcState>) -> Result<(
     activity = activity.assets(activity::Assets::new().large_image(
         "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-logo.png",
     ).small_image(
-        "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-mascot.png",
+        if update.idle == Some(true) {
+            "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-sleepy.png"
+        } else {
+            "https://raw.githubusercontent.com/Zaqv/Motion-Labs/main/docs/assets/rpc-mascot.png"
+        },
     ));
     let result = client.set_activity(activity);
     if result.is_err() { *current = None; }

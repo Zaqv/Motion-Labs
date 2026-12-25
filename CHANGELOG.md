@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.29
+
+- Comparações no interruptor e no carregamento.
+- Mascote com sono no Discord após 5 minutos parado.
+
 ## 1.1.28
 
 - Novas imagens no Discord.

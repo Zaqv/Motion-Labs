@@ -1311,7 +1311,7 @@
   siteButton.className = "ghost open-site";
   fillCard.card.querySelector(".actions").prepend(siteButton);
   siteButton.addEventListener("click", openSite);
-  const compareButtons = [[smoothScroll, "scroll"], [balloon, "balloon"], [tabs, "tabs"], [cards[0].item.factory, "button"]].map(([factory, kind]) => {
+  const compareButtons = [[smoothScroll, "scroll"], [balloon, "balloon"], [tabs, "tabs"], [cards[0].item.factory, "button"], ...[["Elastic toggle", "toggle"], ["Load and reveal", "load"]].map(([title, kind]) => [animations.find(item => item.en.title === title).factory, kind])].map(([factory, kind]) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "ghost open-site";
@@ -1813,6 +1813,13 @@
   const applyPresenceSetting = async () => {
     try { await window.__TAURI__?.core?.invoke("set_presence_enabled", { enabled: presenceEnabled }); } catch {}
   };
+  let lastActivity = Date.now();
+  ["pointermove", "pointerdown", "keydown", "wheel"].forEach(type => addEventListener(type, () => {
+    const wasIdle = Date.now() - lastActivity >= 300000;
+    lastActivity = Date.now();
+    if (wasIdle) syncDiscordPresence();
+  }, { capture: true, passive: true }));
+  setInterval(() => syncDiscordPresence(), 30000);
   const syncDiscordPresence = () => {
     clearTimeout(presenceTimer);
     if (!presenceEnabled) return;
@@ -1832,7 +1839,7 @@
         detail = t("Café", "Café", "Café");
         state = t("Viewing website", "Vendo em site", "Viendo el sitio");
       }
-      const payload = { language: lang, detail, state };
+      const payload = { language: lang, detail, state, idle: Date.now() - lastActivity >= 300000 };
       const encoded = JSON.stringify(payload);
       if (encoded === lastPresence) return;
       lastPresence = encoded;

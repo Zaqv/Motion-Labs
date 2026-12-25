@@ -375,3 +375,13 @@ body,.wrap,.side,.stage{background:#000}
 .suggest input{width:100%}
 .suggest-ghost{position:absolute;inset:0;display:flex;align-items:center;white-space:pre;overflow:hidden;pointer-events:none;color:#666}
 .suggest-ghost span:first-child{visibility:hidden}
+.compare-toggle{width:104px;height:56px;border-radius:99px;background:#333;position:relative}
+.compare-toggle i{position:absolute;top:6px;left:6px;width:44px;height:44px;border-radius:99px;background:#fff}
+.compare-toggle[aria-pressed="true"]{background:#34c759}
+.compare-toggle[aria-pressed="true"] i{left:54px}
+.compare-toggle.soft{transition:background-color .3s}
+.compare-toggle.soft i{transition:left .4s cubic-bezier(.34,1.5,.64,1)}
+.compare-load{width:78%;display:grid;gap:14px;cursor:pointer}
+.compare-load b{height:36px;border-radius:10px;background:#d8d8d8}
+.compare-load.waiting b{background:linear-gradient(100deg,#171717 40%,#2c2c2c 50%,#171717 60%) 0 0/300% 100%;animation:shine 1.1s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
