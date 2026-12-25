@@ -73,3 +73,40 @@ download.addEventListener('click', event => {
   }
   requestAnimationFrame(step);
 });
+
+function smoothWheel(listener, box, enabled) {
+  let target = 0, current = 0, frame = 0, previous = 0;
+  const root = box === document.scrollingElement;
+  const step = now => {
+    current += (target - current) * (1 - Math.exp(-Math.max(0, now - previous) / 110));
+    previous = now;
+    box.scrollTop = current;
+    if (Math.abs(target - current) < .5) {
+      box.scrollTop = target;
+      box.style.scrollBehavior = '';
+      frame = 0;
+      return;
+    }
+    frame = requestAnimationFrame(step);
+  };
+  listener.addEventListener('wheel', event => {
+    if (event.defaultPrevented || event.ctrlKey || !enabled() || (root && document.querySelector('dialog[open]'))) return;
+    if (root) {
+      for (let node = event.target; node && node !== document.body; node = node.parentElement) {
+        if (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)) return;
+      }
+    }
+    if (!frame) target = current = box.scrollTop;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? box.clientHeight : 1;
+    const next = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, target + event.deltaY * unit));
+    if (next === target && !frame) return;
+    event.preventDefault();
+    target = next;
+    if (!frame) {
+      previous = performance.now();
+      box.style.scrollBehavior = 'auto';
+      frame = requestAnimationFrame(step);
+    }
+  }, { passive: false });
+}
+smoothWheel(window, document.scrollingElement, () => !matchMedia('(prefers-reduced-motion: reduce)').matches);

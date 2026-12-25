@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.14
+
+- Novo efeito: rolagem suave, usado no app e na wiki.
+- Banner da wiki atualizado nos links.
+
 ## 1.1.13
 
 - Tela de atualização em inglês, português e espanhol.

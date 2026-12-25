@@ -652,6 +652,7 @@
     "Particle portrait": ["Retrato de partículas", "Miles de partículas forman un retrato y se dispersan con el cursor."],
     "Scroll fill": ["Relleno al desplazar", "La forma se llena como un líquido al desplazarte."],
     "Smooth typing": ["Escritura suave", "El texto aparece con suavidad mientras escribes."],
+    "Smooth scroll": ["Desplazamiento suave", "El desplazamiento se desliza hasta su destino."],
     "3D parallax": ["Paralaje 3D", "Las capas se mueven a distintas velocidades para crear profundidad."],
     "Grid hover glow": ["Brillo de cuadrícula", "Los bloques se iluminan al pasar el cursor y se apagan poco a poco."]
   };
@@ -800,6 +801,50 @@
     track(s, q(".fx"), p => { mouse = p; wake(); });
     ["pointerleave", "pointerup", "pointercancel"].forEach(type => s.on(q(".fx"), type, () => { mouse = null; }));
     return { play: () => { dots.forEach(d => { d.px += Math.random()*120-60; d.py += Math.random()*120-60; }); wake(); } };
+  }
+
+  function smoothWheel(listener, box, enabled) {
+    let target = 0, current = 0, frame = 0, previous = 0;
+    const root = box === document.scrollingElement;
+    const step = now => {
+      current += (target - current) * (1 - Math.exp(-Math.max(0, now - previous) / 110));
+      previous = now;
+      box.scrollTop = current;
+      if (Math.abs(target - current) < .5) {
+        box.scrollTop = target;
+        box.style.scrollBehavior = '';
+        frame = 0;
+        return;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    listener.addEventListener('wheel', event => {
+      if (event.defaultPrevented || event.ctrlKey || !enabled() || (root && document.querySelector('dialog[open]'))) return;
+      if (root) {
+        for (let node = event.target; node && node !== document.body; node = node.parentElement) {
+          if (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)) return;
+        }
+      }
+      if (!frame) target = current = box.scrollTop;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? box.clientHeight : 1;
+      const next = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, target + event.deltaY * unit));
+      if (next === target && !frame) return;
+      event.preventDefault();
+      target = next;
+      if (!frame) {
+        previous = performance.now();
+        box.style.scrollBehavior = 'auto';
+        frame = requestAnimationFrame(step);
+      }
+    }, { passive: false });
+  }
+
+  function smoothScroll(s) {
+    const rows = Array.from({ length: 14 }, (_, i) => `<div style="margin:10px 24px;padding:14px 18px;border:1px solid var(--line-strong);border-radius:12px;font-weight:600">${String(i + 1).padStart(2, "0")}</div>`).join("");
+    const q = make(s, `<div class="fx" style="overflow:auto;scrollbar-width:none;padding-bottom:30px" tabindex="0">${rows}</div>`, t("Scroll the list", "Role a lista", "Desplaza la lista"));
+    const box = q(".fx");
+    smoothWheel(box, box, () => !reduced.matches);
+    return { play: () => sweep(s, 3, k => { box.scrollTop = (1 - Math.cos(k * Math.PI * 2)) / 2 * (box.scrollHeight - box.clientHeight); }) };
   }
 
   function filling(s) {
@@ -966,6 +1011,7 @@
     extra(spotlight, "Spotlight cursor", "Modo lanterna", "radial mask", "A dark page lit by a circle that follows the cursor. The content only shows inside the light.", "Página escura iluminada por um círculo no cursor. O conteúdo só aparece dentro da luz."),
     extra(portrait, "Particle portrait", "Retrato de partículas", "canvas sampling", "A portrait built from thousands of small particles. The cursor scatters them and they return to place.", "Retrato formado por milhares de pequenas partículas. O cursor espalha e elas voltam ao lugar."),
     extra(filling, "Scroll fill", "Scroll que enche", "scroll linked", "A shape that fills like rising liquid as you scroll. The fill matches the scroll percentage. Example: a coffee shop page where a cup fills while you scroll.", "Forma que enche como líquido ao rolar. O nível acompanha a porcentagem da rolagem. Exemplo: site de café onde a xícara enche ao rolar."),
+    extra(smoothScroll, "Smooth scroll", "Rolagem suave", "lerp · 110 ms", "Scrolling that glides to its destination. Intercept the wheel, keep a target position and move toward it every frame with time based easing of 110 ms. Keep nested scroll areas, keyboard, touch and reduced motion native.", "Rolagem que desliza até o destino. Capture a roda do mouse, guarde a posição alvo e aproxime a cada quadro com suavização de 110 ms baseada no tempo. Mantenha áreas roláveis internas, teclado, toque e movimento reduzido nativos."),
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
     extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
@@ -1191,7 +1237,7 @@
     ["All", "Tudo", "Todo", null],
     ["Buttons", "Botões", "Botones", [elastic, hold, magnet, progress, menu, toggle, heart]],
     ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon, typing]],
-    ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling]],
+    ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling, smoothScroll]],
     ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow]]
   ];
   let group = 0;
@@ -1362,6 +1408,7 @@
     cards.forEach((state, i) => setTimeout(state.reset, i * 45));
   });
 
+  smoothWheel(window, document.scrollingElement, () => !reduced.matches);
   const header = createScope(document.body);
 
   const applyLanguage = () => {
