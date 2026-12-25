@@ -69,6 +69,16 @@ fn update_presence(update: PresenceUpdate, rpc: State<'_, RpcState>) -> Result<(
 
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main")
+                .filter(|window| window.is_visible().unwrap_or(false))
+                .or_else(|| app.get_webview_window("splash"))
+            {
+                let _ = window.unminimize();
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
+        }))
         .manage(RpcState(Mutex::new(None), std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs() as i64, Mutex::new(true)))
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -84,7 +94,17 @@ pub fn run() {
                 };
                 let result = async {
                     let updater = handle.updater().map_err(|e| e.to_string())?;
-                    let update = updater.check().await.map_err(|e| e.to_string())?;
+                    let update = match updater.check().await {
+                        Err(tauri_plugin_updater::Error::Reqwest(_)) => {
+                            let pause = |seconds| tauri::async_runtime::spawn_blocking(move || std::thread::sleep(std::time::Duration::from_secs(seconds)));
+                            let _ = pause(1).await;
+                            notify("offline", "", 0, None);
+                            let _ = pause(4).await;
+                            handle.exit(0);
+                            return Ok(());
+                        }
+                        other => other.map_err(|e| e.to_string())?,
+                    };
                     if let Some(update) = update {
                         let file = update.download_url.path_segments().and_then(|mut s| s.next_back()).unwrap_or("Motion Labs setup").to_string();
                         let mut downloaded = 0u64;

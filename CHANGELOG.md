@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.18
+
+- O app exige internet para abrir.
+- Apenas uma janela do app por vez.
+- Visão em lista redesenhada.
+
 ## 1.1.17
 
 - Nova publicação da comparação.

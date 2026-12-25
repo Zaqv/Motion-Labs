@@ -4,9 +4,9 @@ const phase = document.getElementById('phase');
 const percent = document.getElementById('percent');
 const file = document.getElementById('file');
 const texts = {
-  en: { checking: 'Checking for updates…', manual: 'Opening the app to check the available version…', error: 'Could not check or install the update. Opening the app…', installing: 'Installing update…', downloading: 'Downloading update…', progress: 'Update progress' },
-  pt: { checking: 'Verificando atualizações…', manual: 'Abrindo o app para verificar a versão disponível…', error: 'Não foi possível verificar ou instalar a atualização. Abrindo o app…', installing: 'Instalando atualização…', downloading: 'Baixando atualização…', progress: 'Progresso da atualização' },
-  es: { checking: 'Buscando actualizaciones…', manual: 'Abriendo la app para comprobar la versión disponible…', error: 'No se pudo buscar o instalar la actualización. Abriendo la app…', installing: 'Instalando actualización…', downloading: 'Descargando actualización…', progress: 'Progreso de la actualización' }
+  en: { checking: 'Checking for updates…', offline: 'No internet connection. Closing…', manual: 'Opening the app to check the available version…', error: 'Could not check or install the update. Opening the app…', installing: 'Installing update…', downloading: 'Downloading update…', progress: 'Update progress' },
+  pt: { checking: 'Verificando atualizações…', offline: 'Sem internet. Fechando…', manual: 'Abrindo o app para verificar a versão disponível…', error: 'Não foi possível verificar ou instalar a atualização. Abrindo o app…', installing: 'Instalando atualização…', downloading: 'Baixando atualização…', progress: 'Progresso da atualização' },
+  es: { checking: 'Buscando actualizaciones…', offline: 'Sin internet. Cerrando…', manual: 'Abriendo la app para comprobar la versión disponible…', error: 'No se pudo buscar o instalar la actualización. Abriendo la app…', installing: 'Instalando actualización…', downloading: 'Descargando actualización…', progress: 'Progreso de la actualización' }
 };
 let saved = 'auto';
 try { saved = localStorage.getItem('motion-labs-language') || 'auto'; } catch {}
@@ -20,7 +20,10 @@ progress.classList.add('checking');
 window.__TAURI__?.event?.listen('update-progress', ({payload}) => {
   progress.classList.remove('checking');
   file.textContent = payload.file || '';
-  if (payload.phase === 'manual-check') {
+  if (payload.phase === 'offline') {
+    phase.textContent = text.offline;
+    percent.textContent = '';
+  } else if (payload.phase === 'manual-check') {
     phase.textContent = text.manual;
     percent.textContent = '';
   } else if (payload.phase === 'error') {
