@@ -21,7 +21,6 @@ Teste animações de interface e copie o prompt de cada uma.
 - Demonstrações interativas de botões, transições, menus e outros efeitos.
 - Prompts prontos para copiar, em português, inglês e espanhol.
 - Rich Presence no Discord, que você pode desligar.
-- Opção para reduzir animações.
 - Atualização automática ao abrir.
 
 ## Instalação
