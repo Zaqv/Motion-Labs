@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.16
+
+- Comparação duro contra suave em quatro efeitos.
+
 ## 1.1.15
 
 **Mudança de cores**

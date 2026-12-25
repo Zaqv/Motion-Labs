@@ -1270,7 +1270,15 @@
   siteButton.className = "ghost open-site";
   fillCard.card.querySelector(".actions").prepend(siteButton);
   siteButton.addEventListener("click", openSite);
-  const writeSiteButton = () => { siteButton.textContent = t("Open site ↗", "Abrir site ↗"); };
+  const compareButtons = [[smoothScroll, "scroll"], [balloon, "balloon"], [tabs, "tabs"], [cards[0].item.factory, "button"]].map(([factory, kind]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ghost open-site";
+    cards.find(state => state.item.factory === factory).card.querySelector(".actions").prepend(button);
+    button.addEventListener("click", () => window.openComparison(kind, t));
+    return button;
+  });
+  const writeSiteButton = () => { compareButtons.forEach(button => { button.textContent = t("Open comparison ↗", "Abrir comparação ↗", "Abrir comparación ↗"); }); siteButton.textContent = t("Open site ↗", "Abrir site ↗"); };
 
   const groups = [
     ["All", "Tudo", "Todo", null],
