@@ -1086,6 +1086,7 @@
     extra(smoothScroll, "Smooth scroll", "Rolagem suave", "lerp · 110 ms", "Scrolling that glides to its destination. Intercept the wheel, keep a target position and move toward it every frame with time based easing of 110 ms. Keep nested scroll areas, keyboard, touch and reduced motion native.", "Rolagem que desliza até o destino. Capture a roda do mouse, guarde a posição alvo e aproxime a cada quadro com suavização de 110 ms baseada no tempo. Mantenha áreas roláveis internas, teclado, toque e movimento reduzido nativos."),
     extra(cuteTyping, "Cute typing", "Digitação fofa", "bounce · 520 ms", "Each typed letter pops in with a bouncy overshoot and releases a tiny pastel heart or star. Letters rise 18 px, scale past 1.3 and settle in 520 ms. Respect reduced motion.", "Cada letra digitada salta com efeito elástico e solta um coraçãozinho ou estrela em tom pastel. Sobe 18 px, passa de 1,3 de escala e assenta em 520 ms. Respeite movimento reduzido."),
     extra(tilt, "3D tilt", "Inclinação 3D", "perspective 600 · 24°", "The card tilts in 3D following the pointer, with inner elements raised using translateZ. Return smoothly and respect reduced motion.", "O cartão inclina em 3D seguindo o ponteiro, com elementos internos elevados por translateZ. Retorne suave e respeite movimento reduzido."),
+    ...window.motionEffects({ make, reduced, t }).map(([factory, en, pt, spec, ...briefs]) => extra(factory, en, pt, spec, ...briefs.map(brief => brief.replace(/\.$/, "")))),
     extra(typing, "Smooth typing", "Smooth typing", "per letter · 450 ms", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing.", "Text that appears softly while you write. Each letter rises 10 px, unblurs and fades in over 450 ms with expo out easing."),
     extra(parallax, "3D parallax", "Paralaxe 3D", "layered depth", "Elements placed at different depths. Cursor or scroll moves each layer by a different amount.", "Elementos separados em profundidades diferentes. Cursor ou rolagem move cada camada em ritmo próprio."),
     extra(gridHoverGlow, "Grid hover glow", "Brilho de grade ao passar", "canvas · 34 px · fade 0.93",
@@ -1325,6 +1326,7 @@
     ["All", "Tudo", "Todo", null],
     ["Buttons", "Botões", "Botones", [elastic, hold, magnet, progress, menu, toggle, heart]],
     ["Interface", "Interface", "Interfaz", [tabs, skeleton, search, balloon]],
+    ["Interactions", "Interações", "Interacciones", animations.filter(item => window.motionEffects({ make, reduced, t }).some(row => row[1] === item.en.title)).map(item => item.factory)],
     ["Typing", "Digitação", "Escritura", [typing, cuteTyping]],
     ["Scroll & 3D", "Scroll e 3D", "Desplazamiento y 3D", [exploded, filling, smoothScroll]],
     ["Cursor", "Cursor", "Cursor", [spotlight, portrait, parallax, gridHoverGlow, tilt]]

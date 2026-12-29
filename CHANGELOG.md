@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.31
+
+- Dez novos efeitos de interação.
+
 ## 1.1.30
 
 - Catálogo aproveita monitores grandes.

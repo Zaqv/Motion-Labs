@@ -389,3 +389,25 @@ body,.wrap,.side,.stage{background:#000}
 @media(min-width:1900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:2500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:3200px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fxn{position:absolute;inset:0;overflow:hidden}
+.fxn-btn{position:absolute;width:140px;padding:10px;border-radius:99px;background:#fff;color:#000;font-weight:700}
+.fxn-mid{position:absolute;inset:0 0 30px;display:grid;place-items:center}
+.fxn-theme{position:absolute;inset:0;display:grid;place-items:center;background:#0b0b0b;color:#fff;font-size:64px}
+.fxn-theme.light{background:#f2f2f2;color:#111}
+.fxn-count{display:flex;justify-content:center;margin-top:90px;font-size:40px;font-weight:800}
+.fxn-count span{height:48px;overflow:hidden}
+.fxn-count em,.fxn-count i{display:block;font-style:normal;line-height:48px}
+.fxn-code{font:800 28px monospace}
+.fxn-weight{position:absolute;left:calc(50% - 40px);top:80px;width:80px;height:80px;border-radius:22px;background:#fff;cursor:grab}
+.fxn-fan{position:absolute;left:calc(50% - 45px);top:70px;width:90px;height:130px;border-radius:14px;transform-origin:50% 130%;box-shadow:0 8px 20px #0008}
+.fxn-toasts{position:absolute;left:60px;right:60px;top:40px}
+.fxn-toasts div{position:absolute;width:100%;padding:16px;border-radius:14px;background:#1c1c1c;border:1px solid #444;transition:top .4s,scale .4s}
+.fxn-row{position:absolute;left:40px;right:40px;top:100px;height:60px}
+.fxn-row span{position:absolute;top:0;bottom:0;width:80px;display:grid;place-items:center;border-radius:14px;color:#000;font-weight:800}
+.fxn-row span+span{right:0}
+.fxn-row p{position:absolute;inset:0;margin:0;display:grid;place-items:center;border-radius:14px;background:#222;cursor:grab}
+.fxn-check{width:100px;height:100px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1}
+.fxn-deck{position:absolute;inset:50px 0 60px;perspective:700px;transform-style:preserve-3d}
+.fxn-deck div{position:absolute;left:calc(50% - 50px);width:100px;height:140px;display:grid;place-items:center;border-radius:16px;background:#eee;color:#000;font-size:30px;font-weight:800}
+.fxn-fold{margin:30px 40px}
+.fxn-fold p{height:48px;margin:0 0 10px;padding:14px;overflow:hidden;border-radius:12px;background:#1c1c1c;transform-origin:top;cursor:pointer}
