@@ -1199,6 +1199,7 @@
   const cards = animations.map((item, index) => {
     const card = document.createElement("article");
     card.className = "card";
+    card.dataset.name = item.en.title;
     card.innerHTML = `<div class="card-head"><h2></h2><p class="desc"></p><span class="spec"></span></div><div class="stage"></div><div class="card-foot"><button type="button" class="ghost copy-prompt"></button><div class="actions"><button type="button" class="ghost play"></button><button type="button" class="ghost icon-btn reset">${resetIcon}</button><button type="button" class="ghost icon-btn expand"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3H13v3.5M13 3L9 7M6.5 13H3V9.5M3 13l4-4"/></svg></button></div></div>`;
     grid.append(card);
     const stage = card.querySelector(".stage");

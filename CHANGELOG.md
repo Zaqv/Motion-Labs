@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.32
+
+- Interações só animam ao toque.
+- Ordenação por funil.
+- Deslizar para aceitar e check com mola.
+
 ## 1.1.31
 
 - Dez novos efeitos de interação.

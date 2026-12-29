@@ -411,3 +411,23 @@ body,.wrap,.side,.stage{background:#000}
 .fxn-deck div{position:absolute;left:calc(50% - 50px);width:100px;height:140px;display:grid;place-items:center;border-radius:16px;background:#eee;color:#000;font-size:30px;font-weight:800}
 .fxn-fold{margin:30px 40px}
 .fxn-fold p{height:48px;margin:0 0 10px;padding:14px;overflow:hidden;border-radius:12px;background:#1c1c1c;transform-origin:top;cursor:pointer}
+.done .check,.check.draw{animation:jelly .7s .35s ease-out}
+@keyframes jelly{30%{scale:1.45 .7}50%{scale:.8 1.3}70%{scale:1.15 .9}85%{scale:.95 1.05}}
+.fxn-list{position:absolute;left:36px;right:36px;top:22px}
+.fxn-list p{position:absolute;left:0;right:0;height:44px;margin:0;display:flex;align-items:center;gap:12px;padding:0 12px;border:1px solid #262626;border-radius:14px;background:#101010;cursor:grab;transition:top .35s cubic-bezier(.34,1.4,.64,1),scale .2s}
+.fxn-list p.held{z-index:2;scale:1.05;box-shadow:0 14px 28px #000;transition:top .16s ease-out,scale .2s}
+.fxn-list b{width:26px;height:26px;border-radius:8px}
+.fxn-toasts div{transition:top .5s cubic-bezier(.34,1.4,.64,1),scale .5s}
+.fxn-slide{position:absolute;left:40px;right:40px;top:108px;height:60px;border-radius:99px;background:#1c1c1c;display:grid;place-items:center;transition:background-color .3s}
+.fxn-slide i{position:absolute;left:4px;top:4px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;font-style:normal;font-size:28px;cursor:grab;transition:translate .5s cubic-bezier(.34,1.5,.64,1)}
+.fxn-slide.accepted{background:#34c759}
+.fxn-slide .check{stroke-dashoffset:0}
+.fxn-check{stroke:#34c759}
+.fxn-check .fill{fill:#34c759;stroke:none;opacity:0;transform-origin:center}
+.fxn-check .ring,.fxn-check path{opacity:0}
+.fxn-check path{stroke:#fff}
+.funnel{position:relative}
+.funnel-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;width:180px;padding:6px;border:1px solid #333;border-radius:12px;background:#0d0d0d}
+.funnel-menu[hidden]{display:none}
+.funnel-menu button{padding:9px 10px;text-align:left;border-radius:8px;color:#fff}
+.funnel-menu button:hover{background:#222}
